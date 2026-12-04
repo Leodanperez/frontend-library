@@ -11,14 +11,14 @@ export interface ChartItem {
   host: { class: 'block' },
   template: `
     <figure class="m-0">
-      <div class="flex h-44 items-end gap-1 border-b border-slate-300 px-1" aria-hidden="true">
+      <div class="flex h-44 items-end gap-1 border-b border-outline-variant px-1" aria-hidden="true">
         @for (i of items(); track i.label) {
           <div class="flex h-full flex-1 flex-col justify-end" [attr.title]="i.label + ': ' + i.value">
-            <div class="w-full rounded-t bg-indigo-600 transition-all" [style.height.%]="height(i.value)"></div>
+            <div class="w-full rounded-t bg-primary-container transition-all" [style.height.%]="height(i.value)"></div>
           </div>
         }
       </div>
-      <div class="mt-1 flex justify-between px-1 text-xs text-slate-600" aria-hidden="true">
+      <div class="mt-1 flex justify-between px-1 text-xs text-on-surface-variant" aria-hidden="true">
         <span>{{ items()[0]?.label }}</span>
         <span>Máx. {{ max() }}</span>
         <span>{{ items()[items().length - 1]?.label }}</span>
@@ -57,22 +57,22 @@ export class BarChart {
       @for (i of items(); track i.label) {
         <li>
           <div class="mb-1 flex items-baseline justify-between gap-3 text-sm">
-            <span class="truncate text-slate-800">{{ i.label }}</span>
-            <span class="shrink-0 font-semibold text-slate-900">{{ i.value }}</span>
+            <span class="truncate text-on-surface">{{ i.label }}</span>
+            <span class="shrink-0 font-semibold text-on-surface">{{ i.value }}</span>
           </div>
-          <div class="h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+          <div class="h-2 overflow-hidden rounded-full bg-surface-container-high" aria-hidden="true">
             <div class="h-full rounded-full" [class]="barClass()" [style.width.%]="width(i.value)"></div>
           </div>
         </li>
       } @empty {
-        <li class="text-sm text-slate-600">Sin datos para mostrar.</li>
+        <li class="text-sm text-on-surface-variant">Sin datos para mostrar.</li>
       }
     </ul>
   `,
 })
 export class HBars {
   readonly items = input.required<ChartItem[]>();
-  readonly barClass = input('bg-indigo-600');
+  readonly barClass = input('bg-primary-container');
 
   private readonly max = computed(() => Math.max(1, ...this.items().map((i) => i.value)));
 

@@ -37,30 +37,30 @@ import { State } from '../../shared/ui/state';
       </app-state>
     } @else if (summary.value(); as s) {
       <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Resumen">
-        <article class="card p-5"><p class="text-sm text-slate-700">Préstamos activos</p><p class="mt-1 text-3xl font-semibold text-slate-900">{{ s.activeLoans }}</p></article>
-        <article class="card p-5"><p class="text-sm text-slate-700">Solicitudes pendientes</p><p class="mt-1 text-3xl font-semibold text-slate-900">{{ s.pendingRequests }}</p></article>
-        <article class="card p-5"><p class="text-sm text-slate-700">Renovaciones disponibles</p><p class="mt-1 text-3xl font-semibold text-slate-900">{{ s.renewalsAvailable }}</p></article>
-        <article class="card p-5"><p class="text-sm text-slate-700">Libros leídos este año</p><p class="mt-1 text-3xl font-semibold text-slate-900">{{ s.booksReadThisYear }}</p></article>
+        <article class="card p-5"><p class="text-sm text-on-surface-variant">Préstamos activos</p><p class="mt-1 text-3xl font-semibold text-on-surface">{{ s.activeLoans }}</p></article>
+        <article class="card p-5"><p class="text-sm text-on-surface-variant">Solicitudes pendientes</p><p class="mt-1 text-3xl font-semibold text-on-surface">{{ s.pendingRequests }}</p></article>
+        <article class="card p-5"><p class="text-sm text-on-surface-variant">Renovaciones disponibles</p><p class="mt-1 text-3xl font-semibold text-on-surface">{{ s.renewalsAvailable }}</p></article>
+        <article class="card p-5"><p class="text-sm text-on-surface-variant">Libros leídos este año</p><p class="mt-1 text-3xl font-semibold text-on-surface">{{ s.booksReadThisYear }}</p></article>
       </section>
 
       <div class="mt-6 grid gap-6 xl:grid-cols-3">
         <section class="card xl:col-span-2" aria-labelledby="home-active">
           <div class="flex items-center justify-between px-5 pt-5">
-            <h2 id="home-active" class="text-base font-semibold text-slate-900">Mis préstamos activos</h2>
-            <a routerLink="/my/loans" class="text-xs font-medium text-indigo-800 underline-offset-2 hover:underline">Ver todos</a>
+            <h2 id="home-active" class="text-base font-semibold text-on-surface">Mis préstamos activos</h2>
+            <a routerLink="/my/loans" class="text-xs font-medium text-primary-ink underline-offset-2 hover:underline">Ver todos</a>
           </div>
           @if (s.active.length === 0) {
             <app-state icon="book" message="No tienes préstamos activos">
               <a routerLink="/catalog" class="btn btn-primary btn-sm mt-2">Explorar el catálogo</a>
             </app-state>
           } @else {
-            <ul class="divide-y divide-slate-100 p-2">
+            <ul class="divide-y divide-outline-variant p-2">
               @for (l of s.active; track l.id) {
                 <li class="flex items-center gap-4 px-3 py-3">
                   <app-book-cover [src]="l.coverUrl" [alt]="'Portada de ' + l.bookTitle" [width]="40" [height]="56" />
                   <div class="min-w-0 flex-1">
-                    <p class="truncate font-medium text-slate-900">{{ l.bookTitle }}</p>
-                    <p class="text-sm" [class.text-red-800]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'" [class.text-slate-700]="l.status !== 'OVERDUE'">
+                    <p class="truncate font-medium text-on-surface">{{ l.bookTitle }}</p>
+                    <p class="text-sm" [class.text-status-danger]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'" [class.text-on-surface-variant]="l.status !== 'OVERDUE'">
                       Devolver antes del {{ l.dueDate | date: 'dd/MM/yyyy' }}
                     </p>
                   </div>
@@ -72,13 +72,13 @@ import { State } from '../../shared/ui/state';
         </section>
 
         <section class="card p-5" aria-labelledby="home-policy">
-          <h2 id="home-policy" class="text-base font-semibold text-slate-900">Mis reglas de préstamo</h2>
+          <h2 id="home-policy" class="text-base font-semibold text-on-surface">Mis reglas de préstamo</h2>
           @if (policy.value(); as p) {
             <dl class="mt-4 space-y-3 text-sm">
-              <div class="flex justify-between gap-3"><dt class="text-slate-700">Plazo de préstamo</dt><dd class="font-semibold text-slate-900">{{ p.loanDays }} días</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-slate-700">Préstamos a la vez</dt><dd class="font-semibold text-slate-900">{{ p.maxActiveLoans }}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-slate-700">Renovaciones</dt><dd class="font-semibold text-slate-900">{{ p.maxRenewals }} de {{ p.renewalDays }} días</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-slate-700">Multa por día de atraso</dt><dd class="font-semibold text-slate-900">{{ p.finePerDay | money }}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-on-surface-variant">Plazo de préstamo</dt><dd class="font-semibold text-on-surface">{{ p.loanDays }} días</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-on-surface-variant">Préstamos a la vez</dt><dd class="font-semibold text-on-surface">{{ p.maxActiveLoans }}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-on-surface-variant">Renovaciones</dt><dd class="font-semibold text-on-surface">{{ p.maxRenewals }} de {{ p.renewalDays }} días</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-on-surface-variant">Multa por día de atraso</dt><dd class="font-semibold text-on-surface">{{ p.finePerDay | money }}</dd></div>
             </dl>
           } @else if (policy.isLoading()) {
             <app-state kind="loading" />
@@ -87,14 +87,14 @@ import { State } from '../../shared/ui/state';
 
         @if (s.requests.length > 0) {
           <section class="card xl:col-span-3" aria-labelledby="home-requests">
-            <h2 id="home-requests" class="px-5 pt-5 text-base font-semibold text-slate-900">Mis solicitudes</h2>
-            <ul class="divide-y divide-slate-100 p-2">
+            <h2 id="home-requests" class="px-5 pt-5 text-base font-semibold text-on-surface">Mis solicitudes</h2>
+            <ul class="divide-y divide-outline-variant p-2">
               @for (r of s.requests; track r.id) {
                 <li class="flex items-center gap-4 px-3 py-3">
                   <app-book-cover [src]="r.coverUrl" [alt]="'Portada de ' + r.bookTitle" [width]="40" [height]="56" />
                   <div class="min-w-0 flex-1">
-                    <p class="truncate font-medium text-slate-900">{{ r.bookTitle }}</p>
-                    <p class="text-sm text-slate-700">Solicitado el {{ r.loanDate | date: 'dd/MM/yyyy' }}</p>
+                    <p class="truncate font-medium text-on-surface">{{ r.bookTitle }}</p>
+                    <p class="text-sm text-on-surface-variant">Solicitado el {{ r.loanDate | date: 'dd/MM/yyyy' }}</p>
                   </div>
                   <app-badge [tone]="tone(r.status)">{{ r.status | label: statusLabels }}</app-badge>
                 </li>

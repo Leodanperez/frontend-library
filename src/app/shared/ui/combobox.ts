@@ -45,21 +45,21 @@ let nextId = 0;
         <app-icon name="x" class="size-4" />
       </button>
     }
-    <app-icon name="search" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+    <app-icon name="search" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
 
     @if (open()) {
       <ul
         role="listbox"
-        class="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+        class="absolute z-30 mt-2 max-h-72 w-full space-y-0.5 overflow-auto rounded-2xl border border-outline-variant/60 bg-surface-container p-2 shadow-xl"
         [id]="listId"
         [attr.aria-label]="'Resultados'"
       >
         @for (o of options(); track o.id; let i = $index) {
           <li
             role="option"
-            class="cursor-pointer px-3 py-2 text-sm text-slate-800"
+            class="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             [id]="listId + '-' + i"
-            [class.bg-indigo-50]="i === active()"
+            [class.bg-primary-fixed]="i === active()"
             [attr.aria-selected]="o.id === value()?.id"
             (mousedown)="$event.preventDefault()"
             (click)="choose(o)"
@@ -67,7 +67,7 @@ let nextId = 0;
             {{ o.label }}
           </li>
         } @empty {
-          <li role="presentation" class="px-3 py-2 text-sm text-slate-600">
+          <li role="presentation" class="px-3 py-8 text-center text-sm text-on-surface-variant">
             {{ loading() ? 'Buscando…' : 'Sin resultados' }}
           </li>
         }

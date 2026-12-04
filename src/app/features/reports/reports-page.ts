@@ -45,14 +45,14 @@ import { ToastService } from '../../shared/ui/toast';
             <option value="month">Mes</option>
           </select>
         </div>
-        <p class="pb-2 text-xs text-slate-600">Rango máximo: 366 días.</p>
+        <p class="pb-2 text-xs text-on-surface-variant">Rango máximo: 366 días.</p>
       </div>
     </section>
 
     <div class="grid gap-6 xl:grid-cols-3">
       <section class="card p-5 xl:col-span-2" aria-labelledby="rep-loans">
         <div class="flex items-center justify-between gap-3">
-          <h2 id="rep-loans" class="text-base font-semibold text-slate-900">Préstamos por período</h2>
+          <h2 id="rep-loans" class="text-base font-semibold text-on-surface">Préstamos por período</h2>
           <button type="button" class="btn btn-secondary btn-sm" (click)="download('reports/export/loans.csv', 'prestamos.csv', true)">
             <app-icon name="download" class="size-4" /> Exportar CSV
           </button>
@@ -69,7 +69,7 @@ import { ToastService } from '../../shared/ui/toast';
       </section>
 
       <section class="card p-5" aria-labelledby="rep-top">
-        <h2 id="rep-top" class="text-base font-semibold text-slate-900">Libros más prestados</h2>
+        <h2 id="rep-top" class="text-base font-semibold text-on-surface">Libros más prestados</h2>
         @if (top.isLoading()) {
           <app-state kind="loading" />
         } @else if (top.error()) {
@@ -81,7 +81,7 @@ import { ToastService } from '../../shared/ui/toast';
 
       <section class="card p-5" aria-labelledby="rep-fines">
         <div class="flex items-center justify-between gap-3">
-          <h2 id="rep-fines" class="text-base font-semibold text-slate-900">Multas del período</h2>
+          <h2 id="rep-fines" class="text-base font-semibold text-on-surface">Multas del período</h2>
           <button type="button" class="btn btn-secondary btn-sm" (click)="download('reports/export/fines.csv', 'multas.csv', true)">
             <app-icon name="download" class="size-4" /> CSV
           </button>
@@ -113,16 +113,16 @@ import { ToastService } from '../../shared/ui/toast';
 
       <section class="card p-5" aria-labelledby="rep-inv">
         <div class="flex items-center justify-between gap-3">
-          <h2 id="rep-inv" class="text-base font-semibold text-slate-900">Inventario</h2>
+          <h2 id="rep-inv" class="text-base font-semibold text-on-surface">Inventario</h2>
           <button type="button" class="btn btn-secondary btn-sm" (click)="download('reports/export/inventory.csv', 'inventario.csv', false)">
             <app-icon name="download" class="size-4" /> CSV
           </button>
         </div>
         @if (inventory.value(); as inv) {
-          <p class="mt-1 text-sm text-slate-700">{{ inv.totalCopies }} ejemplares en total</p>
-          <h3 class="mb-2 mt-4 text-sm font-medium text-slate-800">Por estado</h3>
+          <p class="mt-1 text-sm text-on-surface-variant">{{ inv.totalCopies }} ejemplares en total</p>
+          <h3 class="mb-2 mt-4 text-sm font-medium text-on-surface">Por estado</h3>
           <app-hbars [items]="statusItems()" />
-          <h3 class="mb-2 mt-5 text-sm font-medium text-slate-800">Por ubicación</h3>
+          <h3 class="mb-2 mt-5 text-sm font-medium text-on-surface">Por ubicación</h3>
           <app-hbars [items]="locationItems()" barClass="bg-sky-600" />
         } @else if (inventory.isLoading()) {
           <app-state kind="loading" />
@@ -131,7 +131,7 @@ import { ToastService } from '../../shared/ui/toast';
 
       <section class="card overflow-hidden xl:col-span-3" aria-labelledby="rep-overdue">
         <div class="flex items-center justify-between gap-3 p-5 pb-3">
-          <h2 id="rep-overdue" class="text-base font-semibold text-slate-900">Préstamos vencidos (morosos)</h2>
+          <h2 id="rep-overdue" class="text-base font-semibold text-on-surface">Préstamos vencidos (morosos)</h2>
           <button type="button" class="btn btn-secondary btn-sm" (click)="download('reports/export/overdue.csv', 'morosos.csv', false)">
             <app-icon name="download" class="size-4" /> Exportar CSV
           </button>
@@ -157,15 +157,15 @@ import { ToastService } from '../../shared/ui/toast';
               <tbody>
                 @for (o of overdue.value()?.data ?? []; track o.loanId) {
                   <tr>
-                    <td class="font-medium text-slate-900">{{ o.userName }}</td>
+                    <td class="font-medium text-on-surface">{{ o.userName }}</td>
                     <td>
                       <p>{{ o.email }}</p>
-                      <p class="text-xs text-slate-600">{{ o.phone ?? 'Sin teléfono' }}</p>
+                      <p class="text-xs text-on-surface-variant">{{ o.phone ?? 'Sin teléfono' }}</p>
                     </td>
                     <td>{{ o.bookTitle }}</td>
                     <td class="font-mono text-xs">{{ o.copyCode }}</td>
                     <td>{{ o.dueDate | date: 'dd/MM/yyyy' }}</td>
-                    <td class="text-right font-semibold text-red-800">{{ o.daysOverdue }}</td>
+                    <td class="text-right font-semibold text-status-danger">{{ o.daysOverdue }}</td>
                   </tr>
                 }
               </tbody>

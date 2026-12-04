@@ -8,10 +8,10 @@ import { Icon } from './icon';
   template: `
     @if (total() > 0) {
       <nav
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-sm"
+        class="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant px-4 py-3 text-sm"
         aria-label="Paginación"
       >
-        <p class="text-slate-700">Mostrando {{ from() }}–{{ to() }} de {{ total() }}</p>
+        <p class="text-on-surface-variant">Mostrando {{ from() }}–{{ to() }} de {{ total() }}</p>
         @if (lastPage() > 1) {
           <ul class="flex items-center gap-1">
             <li>
@@ -28,7 +28,7 @@ import { Icon } from './icon';
             @for (p of pages(); track $index) {
               <li>
                 @if (p === null) {
-                  <span class="px-1 text-slate-600" aria-hidden="true">…</span>
+                  <span class="px-1 text-on-surface-variant" aria-hidden="true">…</span>
                 } @else {
                   <button
                     type="button"

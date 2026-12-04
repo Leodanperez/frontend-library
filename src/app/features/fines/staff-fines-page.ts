@@ -49,7 +49,7 @@ type FineDialog = { kind: 'pay' | 'waive'; fine: Fine };
     </app-page-header>
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-64 flex-1">
           <label class="label" for="fine-user">Usuario</label>
           <app-combobox inputId="fine-user" placeholder="Todos los usuarios" [search]="lookups.searchUsers" [value]="userFilter()" (valueChange)="onUser($event)" />
@@ -101,21 +101,21 @@ type FineDialog = { kind: 'pay' | 'waive'; fine: Fine };
               @for (f of rows(); track f.id) {
                 <tr>
                   <td>
-                    <p class="font-medium text-slate-900">{{ f.userName }}</p>
-                    <p class="text-xs text-slate-600">{{ f.userEmail }}</p>
+                    <p class="font-medium text-on-surface">{{ f.userName }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ f.userEmail }}</p>
                   </td>
                   <td>{{ f.type | label: typeLabels }}</td>
                   <td class="max-w-64">
                     @if (f.bookTitle) {
-                      <p class="truncate text-slate-900">{{ f.bookTitle }}</p>
+                      <p class="truncate text-on-surface">{{ f.bookTitle }}</p>
                     }
-                    <p class="truncate text-xs text-slate-600">{{ f.reason ?? '—' }}</p>
+                    <p class="truncate text-xs text-on-surface-variant">{{ f.reason ?? '—' }}</p>
                   </td>
                   <td class="font-semibold">{{ f.amount | money }}</td>
                   <td>
                     <app-badge [tone]="tone(f.status)">{{ f.status | label: statusLabels }}</app-badge>
                     @if (f.paymentMethod) {
-                      <p class="mt-1 text-xs text-slate-600">{{ methodLabel(f.paymentMethod) }}{{ f.paymentReference ? ' · ' + f.paymentReference : '' }}</p>
+                      <p class="mt-1 text-xs text-on-surface-variant">{{ methodLabel(f.paymentMethod) }}{{ f.paymentReference ? ' · ' + f.paymentReference : '' }}</p>
                     }
                   </td>
                   <td>{{ f.issuedAt | date: 'dd/MM/yyyy' }}</td>
@@ -202,7 +202,7 @@ type FineDialog = { kind: 'pay' | 'waive'; fine: Fine };
           </form>
         } @else {
           <form id="fine-dialog-form" [formRoot]="waiveForm" class="space-y-4" novalidate>
-            <p class="text-sm text-slate-700">La multa dejará de contar como deuda del usuario. Esta acción queda registrada en la auditoría.</p>
+            <p class="text-sm text-on-surface-variant">La multa dejará de contar como deuda del usuario. Esta acción queda registrada en la auditoría.</p>
             <app-field label="Motivo de la condonación" for="waive-reason" [required]="true" [error]="errorOf(waiveForm.reason)">
               <textarea id="waive-reason" rows="3" class="input" [formField]="waiveForm.reason" [attr.aria-invalid]="errorOf(waiveForm.reason) ? 'true' : null" [attr.aria-describedby]="errorOf(waiveForm.reason) ? 'waive-reason-error' : null"></textarea>
             </app-field>

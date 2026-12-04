@@ -18,50 +18,100 @@ import { BookDetailDialog } from './book-detail-dialog';
   template: `
     <app-page-header title="Catálogo" subtitle="Busca libros, pídelos en préstamo o resérvalos si no hay ejemplares." />
 
-    <section class="card mb-6 p-4" aria-label="Búsqueda">
-      <div class="flex flex-wrap items-end gap-3">
-        <div class="min-w-64 flex-1">
+    <section class="card mb-4 p-3 sm:mb-6 sm:p-4" aria-label="Búsqueda">
+      <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-end">
+        <div class="min-w-0">
           <label class="label" for="cat-search">Buscar libros</label>
           <div class="relative">
-            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
-            <input id="cat-search" type="search" class="input pl-9" placeholder="Título, ISBN o editorial…" [value]="search()" (input)="onSearch($event)" />
+            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
+            <input
+              id="cat-search"
+              type="search"
+              enterkeyhint="search"
+              autocomplete="off"
+              class="input pl-9"
+              placeholder="Título, ISBN o editorial…"
+              [value]="search()"
+              (input)="onSearch($event)"
+            />
           </div>
         </div>
-        <div class="w-48">
+        <div class="min-w-0">
           <label class="label" for="cat-lang">Idioma</label>
-          <input id="cat-lang" type="search" class="input" placeholder="Ej. Español" [value]="language()" (input)="onLanguage($event)" />
+          <input
+            id="cat-lang"
+            type="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            class="input"
+            placeholder="Ej. Español"
+            [value]="language()"
+            (input)="onLanguage($event)"
+          />
         </div>
       </div>
     </section>
 
     @if (list.isLoading()) {
-      <app-state kind="loading" />
+      <!-- Skeleton con la misma rejilla para evitar saltos de layout -->
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-3 sm:gap-4" aria-busy="true" aria-label="Cargando libros">
+        @for (_ of skeletons; track $index) {
+          <li class="card flex animate-pulse gap-3 p-3 sm:gap-4 sm:p-4">
+            <div class="aspect-84/118 w-20 shrink-0 rounded-md bg-surface-container-high sm:w-24"></div>
+            <div class="flex-1 space-y-2 py-1">
+              <div class="h-4 w-3/4 rounded bg-surface-container-high"></div>
+              <div class="h-3 w-1/2 rounded bg-surface-container-high"></div>
+              <div class="h-3 w-1/3 rounded bg-surface-container-high"></div>
+            </div>
+          </li>
+        }
+      </ul>
     } @else if (list.error()) {
-      <app-state kind="error" [message]="errorText()">
-        <button type="button" class="btn btn-secondary mt-2" (click)="list.reload()">Reintentar</button>
-      </app-state>
+      <div class="card">
+        <app-state kind="error" [message]="errorText()">
+          <button type="button" class="btn btn-secondary mt-2" (click)="list.reload()">Reintentar</button>
+        </app-state>
+      </div>
     } @else if (rows().length === 0) {
-      <app-state icon="book" message="No encontramos libros con esa búsqueda" />
+      <div class="card">
+        <app-state icon="book" message="No encontramos libros con esa búsqueda" />
+      </div>
     } @else {
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-        @for (b of rows(); track b.id) {
-          <li>
-            <article class="card flex h-full gap-4 p-4 transition-shadow focus-within:shadow-md hover:shadow-md">
-              <app-book-cover [src]="b.coverUrl" [alt]="'Portada de ' + b.title" [width]="84" [height]="118" />
+      <p class="mb-3 text-sm text-on-surface-variant" aria-live="polite">{{ totalLabel() }}</p>
+
+      <!-- Rejilla auto-ajustable: sin breakpoints, cada tarjeta mide mínimo 20rem -->
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-3 sm:gap-4">
+        @for (b of rows(); track b.id; let i = $index) {
+          <li class="min-w-0">
+            <article class="card flex h-full gap-3 p-3 transition-shadow focus-within:shadow-md hover:shadow-md sm:gap-4 sm:p-4">
+              <app-book-cover
+                class="w-20 sm:w-24"
+                [fluid]="true"
+                [src]="b.coverUrl"
+                [alt]="'Portada de ' + b.title"
+                [width]="84"
+                [height]="118"
+                [priority]="i < 4"
+              />
               <div class="flex min-w-0 flex-1 flex-col">
-                <h2 class="text-base font-semibold leading-snug text-slate-900">{{ b.title }}</h2>
-                <p class="mt-0.5 text-sm text-slate-700">{{ b.authorFullName }}</p>
-                <p class="mt-1 text-xs text-slate-600">{{ b.category }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
-                <div class="mt-2"><app-badge [tone]="b.available ? 'green' : 'amber'">{{ b.available ? 'Disponible' : 'No disponible' }}</app-badge></div>
-                <button type="button" class="btn btn-secondary btn-sm mt-auto self-start" [attr.aria-label]="'Ver detalle de ' + b.title" (click)="open(b.id)">
-                  Ver detalle
-                </button>
+                <h2 class="line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-on-surface">{{ b.title }}</h2>
+                <p class="mt-0.5 line-clamp-1 text-sm text-on-surface-variant">{{ b.authorFullName }}</p>
+                <p class="mt-1 line-clamp-1 text-xs text-on-surface-variant">{{ b.category }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
+                <div class="mt-2">
+                  <app-badge [tone]="b.available ? 'green' : 'amber'">{{ b.available ? 'Disponible' : 'No disponible' }}</app-badge>
+                </div>
+                <div class="mt-auto pt-3">
+                  <button type="button" class="btn btn-secondary btn-sm w-full" [attr.aria-label]="'Ver detalle de ' + b.title" (click)="open(b.id)">
+                    Ver detalle
+                  </button>
+                </div>
               </div>
             </article>
           </li>
         }
       </ul>
-      <div class="card mt-6">
+
+      <div class="card mt-4 sm:mt-6">
         <app-pagination [(page)]="page" [lastPage]="data()?.lastPage ?? 1" [total]="data()?.total ?? 0" [perPage]="perPage" />
       </div>
     }
@@ -79,6 +129,7 @@ export class CatalogPage {
   private readonly router = inject(Router);
 
   protected readonly perPage = 12;
+  protected readonly skeletons = Array.from({ length: 8 });
   protected readonly search = signal('');
   protected readonly language = signal('');
   protected readonly page = signal(1);
@@ -95,6 +146,10 @@ export class CatalogPage {
   protected readonly data = computed(() => this.list.value());
   protected readonly rows = computed(() => this.data()?.data ?? []);
   protected readonly errorText = computed(() => (this.list.error() ? errorMessage(this.list.error()) : ''));
+  protected readonly totalLabel = computed(() => {
+    const total = this.data()?.total ?? 0;
+    return `${total} ${total === 1 ? 'libro encontrado' : 'libros encontrados'}`;
+  });
 
   protected onSearch(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);

@@ -30,7 +30,7 @@ import { ToastService } from '../../shared/ui/toast';
         @for (p of policies(); track p.id) {
           <article class="card flex flex-col p-5" [attr.aria-labelledby]="'policy-' + p.id">
             <div class="flex items-start justify-between gap-2">
-              <h2 class="text-lg font-semibold text-slate-900" [id]="'policy-' + p.id">{{ p.role | label: roleLabels }}</h2>
+              <h2 class="text-lg font-semibold text-on-surface" [id]="'policy-' + p.id">{{ p.role | label: roleLabels }}</h2>
               @if (auth.isAdmin()) {
                 <button type="button" class="btn btn-secondary btn-sm" [attr.aria-label]="'Editar política de ' + (p.role | label: roleLabels)" (click)="openForm(p)">
                   <app-icon name="edit" class="size-4" /> Editar
@@ -38,12 +38,12 @@ import { ToastService } from '../../shared/ui/toast';
               }
             </div>
             <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-              <div><dt class="text-slate-600">Días de préstamo</dt><dd class="font-semibold text-slate-900">{{ p.loanDays }}</dd></div>
-              <div><dt class="text-slate-600">Préstamos simultáneos</dt><dd class="font-semibold text-slate-900">{{ p.maxActiveLoans }}</dd></div>
-              <div><dt class="text-slate-600">Renovaciones</dt><dd class="font-semibold text-slate-900">{{ p.maxRenewals }}</dd></div>
-              <div><dt class="text-slate-600">Días por renovación</dt><dd class="font-semibold text-slate-900">{{ p.renewalDays }}</dd></div>
-              <div><dt class="text-slate-600">Multa por día</dt><dd class="font-semibold text-slate-900">{{ p.finePerDay | money }}</dd></div>
-              <div><dt class="text-slate-600">Deuda que bloquea</dt><dd class="font-semibold text-slate-900">&gt; {{ p.maxPendingFine | money }}</dd></div>
+              <div><dt class="text-on-surface-variant">Días de préstamo</dt><dd class="font-semibold text-on-surface">{{ p.loanDays }}</dd></div>
+              <div><dt class="text-on-surface-variant">Préstamos simultáneos</dt><dd class="font-semibold text-on-surface">{{ p.maxActiveLoans }}</dd></div>
+              <div><dt class="text-on-surface-variant">Renovaciones</dt><dd class="font-semibold text-on-surface">{{ p.maxRenewals }}</dd></div>
+              <div><dt class="text-on-surface-variant">Días por renovación</dt><dd class="font-semibold text-on-surface">{{ p.renewalDays }}</dd></div>
+              <div><dt class="text-on-surface-variant">Multa por día</dt><dd class="font-semibold text-on-surface">{{ p.finePerDay | money }}</dd></div>
+              <div><dt class="text-on-surface-variant">Deuda que bloquea</dt><dd class="font-semibold text-on-surface">&gt; {{ p.maxPendingFine | money }}</dd></div>
             </dl>
           </article>
         } @empty {

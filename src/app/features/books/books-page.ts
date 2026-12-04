@@ -56,11 +56,11 @@ const emptyModel = (): BookModel => ({
     </app-page-header>
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-56 flex-1">
           <label class="label" for="book-search">Buscar</label>
           <div class="relative">
-            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
             <input id="book-search" type="search" class="input pl-9" placeholder="Título, ISBN o editorial…" [value]="search()" (input)="onSearch($event)" />
           </div>
         </div>
@@ -112,8 +112,8 @@ const emptyModel = (): BookModel => ({
                     <div class="flex items-center gap-3">
                       <app-book-cover [src]="b.coverUrl" [alt]="'Portada de ' + b.title" [width]="36" [height]="48" />
                       <div class="min-w-0">
-                        <p class="font-medium text-slate-900">{{ b.title }}</p>
-                        <p class="text-xs text-slate-600">{{ b.isbn ? 'ISBN ' + b.isbn : 'Sin ISBN' }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
+                        <p class="font-medium text-on-surface">{{ b.title }}</p>
+                        <p class="text-xs text-on-surface-variant">{{ b.isbn ? 'ISBN ' + b.isbn : 'Sin ISBN' }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
                       </div>
                     </div>
                   </td>
@@ -131,7 +131,7 @@ const emptyModel = (): BookModel => ({
                         <app-icon [name]="b.active ? 'ban' : 'check'" />
                       </button>
                       @if (auth.isAdmin()) {
-                        <button type="button" class="btn btn-ghost btn-icon text-red-700 hover:bg-red-50" [attr.aria-label]="'Eliminar ' + b.title" (click)="remove(b)">
+                        <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ' + b.title" (click)="remove(b)">
                           <app-icon name="trash" />
                         </button>
                       }
@@ -173,7 +173,7 @@ const emptyModel = (): BookModel => ({
             @if (coAuthors().length > 0) {
               <ul class="mb-2 flex flex-wrap gap-2" aria-labelledby="coauthors-label">
                 @for (a of coAuthors(); track a.id) {
-                  <li class="inline-flex items-center gap-1 rounded-full bg-indigo-100 py-1 pl-3 pr-1 text-sm text-indigo-900">
+                  <li class="inline-flex items-center gap-1 rounded-full bg-primary-fixed py-1 pl-3 pr-1 text-sm text-primary-ink">
                     {{ a.label }}
                     <button type="button" class="btn btn-ghost btn-icon p-1" [attr.aria-label]="'Quitar a ' + a.label" (click)="removeCoAuthor(a)">
                       <app-icon name="x" class="size-4" />

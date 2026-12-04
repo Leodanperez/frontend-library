@@ -25,18 +25,18 @@ const ICONS: Record<NotificationType, string> = {
   imports: [DatePipe, PageHeader, Pagination, Icon, State],
   template: `
     <app-page-header title="Notificaciones" subtitle="Avisos de préstamos, reservas y multas.">
-      <button type="button" class="btn btn-secondary" [disabled]="unreadCount() === 0" (click)="markAll()">
+      <button type="button" class="btn btn-secondary w-full sm:w-auto" [disabled]="unreadCount() === 0" (click)="markAll()">
         <app-icon name="check" /> Marcar todas como leídas
       </button>
     </app-page-header>
 
-    <section class="card">
-      <div class="flex items-center gap-4 border-b border-slate-200 px-4 py-3">
-        <label class="flex items-center gap-2 text-sm text-slate-800">
-          <input type="checkbox" class="size-4 rounded border-slate-400 accent-indigo-700" [checked]="unreadOnly()" (change)="onUnreadOnly($event)" />
+    <section class="card overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-outline-variant px-3 py-3 sm:px-4">
+        <label class="flex min-h-9 items-center gap-2 text-sm text-on-surface">
+          <input type="checkbox" class="size-4 rounded border-outline accent-primary-container" [checked]="unreadOnly()" (change)="onUnreadOnly($event)" />
           Mostrar solo sin leer
         </label>
-        <p class="ml-auto text-sm text-slate-700" aria-live="polite">{{ unreadCount() }} sin leer</p>
+        <p class="text-sm text-on-surface-variant" aria-live="polite">{{ unreadCount() }} sin leer</p>
       </div>
 
       @if (list.isLoading()) {
@@ -48,24 +48,38 @@ const ICONS: Record<NotificationType, string> = {
       } @else if (rows().length === 0) {
         <app-state icon="bell" [message]="unreadOnly() ? 'No tienes notificaciones sin leer' : 'Aún no tienes notificaciones'" />
       } @else {
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-outline-variant">
           @for (n of rows(); track n.id) {
-            <li class="flex items-start gap-4 px-4 py-4" [class.bg-indigo-50]="!n.read">
-              <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full" [class]="n.read ? 'bg-slate-100 text-slate-700' : 'bg-indigo-100 text-indigo-800'">
+            <!-- Móvil: icono + texto, botón debajo. Desde sm: botón a la derecha -->
+            <li
+              class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 px-3 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:px-4 sm:py-4"
+              [class.bg-primary-fixed]="!n.read"
+            >
+              <span
+                class="row-span-2 mt-0.5 grid size-9 shrink-0 place-items-center rounded-full sm:row-span-1"
+                [class]="n.read ? 'bg-surface-container-high text-on-surface-variant' : 'bg-primary-fixed text-primary-ink'"
+              >
                 <app-icon [name]="icons[n.type]" />
               </span>
-              <div class="min-w-0 flex-1">
-                <p class="text-sm font-semibold text-slate-900">
-                  {{ n.title }}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <p class="wrap-break-word text-sm font-semibold text-on-surface">{{ n.title }}</p>
                   @if (!n.read) {
-                    <span class="ml-2 rounded-full bg-indigo-700 px-2 py-0.5 text-xs font-medium text-white">Nueva</span>
+                    <span class="rounded-full bg-primary-container px-2 py-0.5 text-xs font-medium text-white">Nueva</span>
                   }
-                </p>
-                <p class="mt-0.5 text-sm text-slate-700">{{ n.message }}</p>
-                <p class="mt-1 text-xs text-slate-600">{{ n.createdAt | date: "dd/MM/yyyy 'a las' HH:mm" }}</p>
+                </div>
+                <p class="mt-0.5 text-pretty wrap-break-word text-sm text-on-surface-variant">{{ n.message }}</p>
+                <p class="mt-1 text-xs text-on-surface-variant">{{ n.createdAt | date: "dd/MM/yyyy 'a las' HH:mm" }}</p>
               </div>
               @if (!n.read) {
-                <button type="button" class="btn btn-ghost btn-sm" [attr.aria-label]="'Marcar como leída: ' + n.title" (click)="markRead(n)">Marcar leída</button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm col-start-2 mt-2 justify-self-start sm:col-start-3 sm:row-start-1 sm:mt-0 sm:self-center"
+                  [attr.aria-label]="'Marcar como leída: ' + n.title"
+                  (click)="markRead(n)"
+                >
+                  Marcar leída
+                </button>
               }
             </li>
           }

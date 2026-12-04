@@ -6,9 +6,9 @@ import { Component, input } from '@angular/core';
   template: `
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">{{ title() }}</h1>
+        <h1 class="text-2xl font-bold tracking-tight text-primary-ink">{{ title() }}</h1>
         @if (subtitle()) {
-          <p class="mt-1 text-sm text-slate-600">{{ subtitle() }}</p>
+          <p class="mt-1 text-sm text-on-surface-variant">{{ subtitle() }}</p>
         }
       </div>
       <div class="flex flex-wrap items-center gap-2">

@@ -26,7 +26,7 @@ let nextId = 0;
   template: `
     <dialog
       #dialog
-      class="w-full rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:backdrop-blur-[1px]"
+      class="w-full animate-scale-in rounded-2xl bg-surface-container p-0 text-on-surface shadow-xl"
       [class]="widthClass()"
       [attr.aria-labelledby]="titleId"
       (cancel)="onCancel($event)"
@@ -34,11 +34,11 @@ let nextId = 0;
       (click)="onBackdropClick($event)"
     >
       <div class="flex max-h-[90dvh] flex-col">
-        <header class="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+        <header class="flex items-start justify-between gap-4 border-b border-outline-variant px-6 py-4">
           <div>
-            <h2 [id]="titleId" class="text-lg font-semibold text-slate-900">{{ title() }}</h2>
+            <h2 [id]="titleId" class="text-lg font-semibold text-on-surface">{{ title() }}</h2>
             @if (subtitle()) {
-              <p class="mt-0.5 text-sm text-slate-600">{{ subtitle() }}</p>
+              <p class="mt-0.5 text-sm text-on-surface-variant">{{ subtitle() }}</p>
             }
           </div>
           <button type="button" class="btn btn-ghost btn-icon -mr-2" aria-label="Cerrar" (click)="close()">
@@ -49,7 +49,7 @@ let nextId = 0;
           <ng-content />
         </div>
         <footer
-          class="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4 empty:hidden"
+          class="flex flex-wrap items-center justify-end gap-2 border-t border-outline-variant bg-surface-container-low px-6 py-4 empty:hidden"
         >
           <ng-content select="[modal-footer]" />
         </footer>

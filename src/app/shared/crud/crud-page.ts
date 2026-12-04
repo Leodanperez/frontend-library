@@ -33,11 +33,11 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
     </app-page-header>
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-56 flex-1">
           <label class="label" for="crud-search">Buscar</label>
           <div class="relative">
-            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
             <input
               id="crud-search"
               type="search"
@@ -125,7 +125,7 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
                       @if (canDelete()) {
                         <button
                           type="button"
-                          class="btn btn-ghost btn-icon text-red-700 hover:bg-red-50"
+                          class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container"
                           [attr.aria-label]="'Eliminar ' + cfg().nameOf(row)"
                           (click)="remove(row)"
                         >
@@ -152,7 +152,7 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
                 <label class="label" [for]="'f-' + f.key">
                   {{ f.label }}
                   @if (f.required) {
-                    <span class="text-red-700" aria-hidden="true"> *</span>
+                    <span class="text-status-danger" aria-hidden="true"> *</span>
                     <span class="sr-only">(obligatorio)</span>
                   }
                 </label>
@@ -196,9 +196,9 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
                   }
                 }
                 @if (errorFor(f); as err) {
-                  <p class="mt-1 text-xs font-medium text-red-700" role="alert" [id]="'f-' + f.key + '-error'">{{ err }}</p>
+                  <p class="mt-1 text-xs font-medium text-status-danger" role="alert" [id]="'f-' + f.key + '-error'">{{ err }}</p>
                 } @else if (f.hint) {
-                  <p class="mt-1 text-xs text-slate-600" [id]="'f-' + f.key + '-hint'">{{ f.hint }}</p>
+                  <p class="mt-1 text-xs text-on-surface-variant" [id]="'f-' + f.key + '-hint'">{{ f.hint }}</p>
                 }
               </div>
             }

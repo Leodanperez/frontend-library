@@ -38,7 +38,7 @@ const METHOD_TONES: Record<string, Tone> = { POST: 'green', PUT: 'blue', PATCH: 
     <app-page-header title="Auditoría" subtitle="Bitácora de todas las operaciones que modifican datos: quién, qué, cuándo y desde dónde. No incluye contraseñas ni datos enviados." />
 
     <section class="card">
-      <div class="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-3 border-b border-outline-variant p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label class="label" for="audit-resource">Recurso</label>
           <select id="audit-resource" class="input" (change)="onResource($event)">
@@ -97,15 +97,15 @@ const METHOD_TONES: Record<string, Tone> = { POST: 'green', PUT: 'blue', PATCH: 
                   <td>
                     @if (l.actorEmail) {
                       <p>{{ l.actorEmail }}</p>
-                      <p class="text-xs text-slate-600">{{ l.actorRole }}</p>
+                      <p class="text-xs text-on-surface-variant">{{ l.actorRole }}</p>
                     } @else {
-                      <span class="text-slate-600">Sin sesión</span>
+                      <span class="text-on-surface-variant">Sin sesión</span>
                     }
                   </td>
                   <td><app-badge [tone]="methodTone(l.httpMethod)">{{ l.httpMethod }}</app-badge></td>
                   <td>
-                    <p>{{ resources[l.entityType ?? ''] ?? l.entityType ?? '—' }}@if (l.entityId) { <span class="text-slate-600"> #{{ l.entityId }}</span> }</p>
-                    <p class="font-mono text-xs text-slate-600">{{ l.path }}</p>
+                    <p>{{ resources[l.entityType ?? ''] ?? l.entityType ?? '—' }}@if (l.entityId) { <span class="text-on-surface-variant"> #{{ l.entityId }}</span> }</p>
+                    <p class="font-mono text-xs text-on-surface-variant">{{ l.path }}</p>
                   </td>
                   <td>
                     <app-badge [tone]="l.status < 300 ? 'green' : l.status < 500 ? 'amber' : 'red'">

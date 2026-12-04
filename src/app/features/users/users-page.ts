@@ -72,11 +72,11 @@ const emptyModel = (): UserModel => ({
     </app-page-header>
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-56 flex-1">
           <label class="label" for="user-search">Buscar</label>
           <div class="relative">
-            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
             <input id="user-search" type="search" class="input pl-9" placeholder="Nombre, correo, documento o código…" [value]="search()" (input)="onSearch($event)" />
           </div>
         </div>
@@ -128,24 +128,24 @@ const emptyModel = (): UserModel => ({
               @for (u of rows(); track u.id) {
                 <tr>
                   <td>
-                    <p class="font-medium text-slate-900">{{ u.firstName }} {{ u.lastName }}</p>
-                    <p class="text-xs text-slate-600">{{ u.email }}</p>
+                    <p class="font-medium text-on-surface">{{ u.firstName }} {{ u.lastName }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ u.email }}</p>
                   </td>
                   <td><app-badge [tone]="u.role === 'ADMIN' ? 'purple' : u.role === 'LIBRARIAN' ? 'indigo' : 'slate'">{{ u.role | label: roleLabels }}</app-badge></td>
                   <td>
                     <p>{{ u.documentNumber ?? '—' }}</p>
-                    <p class="text-xs text-slate-600">{{ u.institutionalCode ?? '—' }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ u.institutionalCode ?? '—' }}</p>
                   </td>
                   <td>
                     <p>{{ u.careerName ?? '—' }}</p>
                     @if (u.facultyName) {
-                      <p class="text-xs text-slate-600">{{ u.facultyName }}</p>
+                      <p class="text-xs text-on-surface-variant">{{ u.facultyName }}</p>
                     }
                   </td>
                   <td>
                     {{ u.academicStatus | label: academicLabels }}
                     @if (u.semester) {
-                      <span class="text-xs text-slate-600"> · Ciclo {{ u.semester }}</span>
+                      <span class="text-xs text-on-surface-variant"> · Ciclo {{ u.semester }}</span>
                     }
                   </td>
                   <td><app-badge [tone]="u.active ? 'green' : 'slate'">{{ u.active ? 'Activo' : 'Inactivo' }}</app-badge></td>
@@ -158,7 +158,7 @@ const emptyModel = (): UserModel => ({
                           <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="(u.active ? 'Desactivar a ' : 'Activar a ') + u.firstName + ' ' + u.lastName" (click)="toggle(u)">
                             <app-icon [name]="u.active ? 'ban' : 'check'" />
                           </button>
-                          <button type="button" class="btn btn-ghost btn-icon text-red-700 hover:bg-red-50" [attr.aria-label]="'Eliminar a ' + u.firstName + ' ' + u.lastName" (click)="remove(u)"><app-icon name="trash" /></button>
+                          <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar a ' + u.firstName + ' ' + u.lastName" (click)="remove(u)"><app-icon name="trash" /></button>
                         }
                       </div>
                     </td>
@@ -176,7 +176,7 @@ const emptyModel = (): UserModel => ({
       <app-modal [title]="editing() ? 'Editar usuario' : 'Nuevo usuario'" size="xl" (closed)="formOpen.set(false)">
         <form id="user-form" [formRoot]="userForm" novalidate>
           <fieldset class="grid gap-4 sm:grid-cols-2">
-            <legend class="mb-3 text-sm font-semibold text-slate-900">Datos personales</legend>
+            <legend class="mb-3 text-sm font-semibold text-on-surface">Datos personales</legend>
             <app-field label="Nombres" for="u-first" [required]="true" [error]="errorOf(userForm.firstName)">
               <input id="u-first" class="input" [formField]="userForm.firstName" [attr.aria-invalid]="errorOf(userForm.firstName) ? 'true' : null" [attr.aria-describedby]="errorOf(userForm.firstName) ? 'u-first-error' : null" />
             </app-field>
@@ -204,8 +204,8 @@ const emptyModel = (): UserModel => ({
             </div>
           </fieldset>
 
-          <fieldset class="mt-6 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-2">
-            <legend class="mb-3 text-sm font-semibold text-slate-900">Perfil institucional</legend>
+          <fieldset class="mt-6 grid gap-4 border-t border-outline-variant pt-5 sm:grid-cols-2">
+            <legend class="mb-3 text-sm font-semibold text-on-surface">Perfil institucional</legend>
             <app-field label="Rol" for="u-role" [required]="true">
               <select id="u-role" class="input" [formField]="userForm.role">
                 @for (r of roles; track r) {
@@ -239,8 +239,8 @@ const emptyModel = (): UserModel => ({
             </app-field>
             @if (editing()) {
               <div class="sm:col-span-2">
-                <label class="flex items-center gap-2 text-sm text-slate-800">
-                  <input type="checkbox" class="size-4 rounded border-slate-400 accent-indigo-700" [formField]="userForm.active" />
+                <label class="flex items-center gap-2 text-sm text-on-surface">
+                  <input type="checkbox" class="size-4 rounded border-outline accent-primary-container" [formField]="userForm.active" />
                   Cuenta activa (puede iniciar sesión)
                 </label>
               </div>
@@ -257,7 +257,7 @@ const emptyModel = (): UserModel => ({
     @if (resetTarget(); as target) {
       <app-modal title="Restablecer contraseña" [subtitle]="target.firstName + ' ' + target.lastName" size="sm" (closed)="resetTarget.set(null)">
         <form id="reset-form" [formRoot]="resetForm" class="space-y-3" novalidate>
-          <p class="text-sm text-slate-700">Define una contraseña temporal. El usuario deberá cambiarla al iniciar sesión y se desbloqueará su cuenta si estaba bloqueada.</p>
+          <p class="text-sm text-on-surface-variant">Define una contraseña temporal. El usuario deberá cambiarla al iniciar sesión y se desbloqueará su cuenta si estaba bloqueada.</p>
           <app-field label="Contraseña temporal" for="r-pass" hint="Mínimo 8 caracteres." [required]="true" [error]="errorOf(resetForm.newPassword)">
             <input id="r-pass" type="password" class="input" autocomplete="new-password" [formField]="resetForm.newPassword" [attr.aria-invalid]="errorOf(resetForm.newPassword) ? 'true' : null" [attr.aria-describedby]="errorOf(resetForm.newPassword) ? 'r-pass-error' : 'r-pass-hint'" />
           </app-field>

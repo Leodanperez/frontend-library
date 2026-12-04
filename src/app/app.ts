@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Theme } from './core/theme';
 import { ConfirmHost } from './shared/ui/confirm';
 import { ToastHost } from './shared/ui/toast';
 
@@ -12,4 +13,7 @@ import { ToastHost } from './shared/ui/toast';
     <app-confirm-host />
   `,
 })
-export class App { }
+export class App {
+  // Aplica el tema guardado (claro/oscuro/sistema) desde el arranque, también en el login.
+  private readonly theme = inject(Theme);
+}

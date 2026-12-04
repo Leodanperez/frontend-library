@@ -50,16 +50,16 @@ const ACTION_TITLES: Record<ActionKind, string> = {
       <button type="button" class="btn btn-primary" (click)="openNewLoan()"><app-icon name="plus" /> Nuevo préstamo</button>
     </app-page-header>
 
-    <div class="mb-4 flex gap-1 border-b border-slate-200" role="tablist" aria-label="Secciones de préstamos">
+    <div class="mb-4 flex gap-1 border-b border-outline-variant" role="tablist" aria-label="Secciones de préstamos">
       @for (t of tabs; track t.id) {
         <button
           type="button"
           role="tab"
           class="-mb-px border-b-2 px-4 py-2.5 text-sm font-medium"
-          [class.border-indigo-700]="tab() === t.id"
-          [class.text-indigo-800]="tab() === t.id"
+          [class.border-primary]="tab() === t.id"
+          [class.text-primary-ink]="tab() === t.id"
           [class.border-transparent]="tab() !== t.id"
-          [class.text-slate-700]="tab() !== t.id"
+          [class.text-on-surface-variant]="tab() !== t.id"
           [attr.aria-selected]="tab() === t.id"
           [attr.tabindex]="tab() === t.id ? 0 : -1"
           [id]="'tab-' + t.id"
@@ -69,7 +69,7 @@ const ACTION_TITLES: Record<ActionKind, string> = {
         >
           {{ t.label }}
           @if (t.id === 'requests' && pendingCount() > 0) {
-            <span class="ml-1 rounded-full bg-indigo-700 px-2 py-0.5 text-xs font-semibold text-white">{{ pendingCount() }}</span>
+            <span class="ml-1 rounded-full bg-primary-container px-2 py-0.5 text-xs font-semibold text-white">{{ pendingCount() }}</span>
           }
         </button>
       }
@@ -78,18 +78,18 @@ const ACTION_TITLES: Record<ActionKind, string> = {
     <div role="tabpanel" [id]="'panel-' + tab()" [attr.aria-labelledby]="'tab-' + tab()">
       @if (tab() === 'requests') {
         <div class="mb-4 grid gap-3 sm:grid-cols-3">
-          <div class="card p-4"><p class="text-sm text-slate-700">Solicitudes pendientes</p><p class="mt-1 text-2xl font-semibold text-slate-900">{{ requests.value()?.totalPending ?? 0 }}</p></div>
-          <div class="card p-4"><p class="text-sm text-slate-700">Aprobadas hoy</p><p class="mt-1 text-2xl font-semibold text-emerald-800">{{ requests.value()?.approvedToday ?? 0 }}</p></div>
-          <div class="card p-4"><p class="text-sm text-slate-700">Canceladas hoy</p><p class="mt-1 text-2xl font-semibold text-slate-800">{{ requests.value()?.rejectedToday ?? 0 }}</p></div>
+          <div class="card p-4"><p class="text-sm text-on-surface-variant">Solicitudes pendientes</p><p class="mt-1 text-2xl font-semibold text-on-surface">{{ requests.value()?.totalPending ?? 0 }}</p></div>
+          <div class="card p-4"><p class="text-sm text-on-surface-variant">Aprobadas hoy</p><p class="mt-1 text-2xl font-semibold text-emerald-800">{{ requests.value()?.approvedToday ?? 0 }}</p></div>
+          <div class="card p-4"><p class="text-sm text-on-surface-variant">Canceladas hoy</p><p class="mt-1 text-2xl font-semibold text-on-surface">{{ requests.value()?.rejectedToday ?? 0 }}</p></div>
         </div>
       }
 
       <section class="card">
-        <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+        <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
           <div class="min-w-56 flex-1">
             <label class="label" for="loan-search">Buscar</label>
             <div class="relative">
-              <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+              <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
               <input id="loan-search" type="search" class="input pl-9" placeholder="Usuario, libro o código…" [value]="search()" (input)="onSearch($event)" />
             </div>
           </div>
@@ -145,8 +145,8 @@ const ACTION_TITLES: Record<ActionKind, string> = {
                       @for (r of requests.value()?.requests?.data ?? []; track r.id) {
                         <tr>
                           <td>
-                            <p class="font-medium text-slate-900">{{ r.studentName }}</p>
-                            <p class="text-xs text-slate-600">{{ r.studentEmail }}</p>
+                            <p class="font-medium text-on-surface">{{ r.studentName }}</p>
+                            <p class="text-xs text-on-surface-variant">{{ r.studentEmail }}</p>
                             <p class="mt-1 flex flex-wrap gap-1">
                               <app-badge tone="blue">{{ r.studentActiveLoans }} activos</app-badge>
                               @if (r.studentOverdueLoans > 0) {
@@ -158,14 +158,14 @@ const ACTION_TITLES: Record<ActionKind, string> = {
                             <div class="flex items-center gap-3">
                               <app-book-cover [src]="r.coverUrl" [alt]="'Portada de ' + r.bookTitle" [width]="36" [height]="48" />
                               <div>
-                                <p class="font-medium text-slate-900">{{ r.bookTitle }}</p>
-                                <p class="text-xs text-slate-600">{{ r.authorFullName }} · {{ r.availableCopies }} disp.</p>
+                                <p class="font-medium text-on-surface">{{ r.bookTitle }}</p>
+                                <p class="text-xs text-on-surface-variant">{{ r.authorFullName }} · {{ r.availableCopies }} disp.</p>
                               </div>
                             </div>
                           </td>
                           <td>
                             <p class="font-mono text-xs font-semibold">{{ r.bookCopyCode }}</p>
-                            <p class="text-xs text-slate-600">{{ r.bookCopyLocation ?? 'Sin ubicación' }}</p>
+                            <p class="text-xs text-on-surface-variant">{{ r.bookCopyLocation ?? 'Sin ubicación' }}</p>
                           </td>
                           <td>{{ r.loanDate | date: 'dd/MM/yyyy HH:mm' }}</td>
                           <td>{{ r.dueDate | date: 'dd/MM/yyyy' }}</td>
@@ -211,21 +211,21 @@ const ACTION_TITLES: Record<ActionKind, string> = {
                             <div class="flex items-center gap-3">
                               <app-book-cover [src]="l.coverUrl" [alt]="'Portada de ' + l.bookTitle" [width]="36" [height]="48" />
                               <div>
-                                <p class="font-medium text-slate-900">{{ l.bookTitle }}</p>
-                                <p class="font-mono text-xs text-slate-600">{{ l.bookCopyCode }}</p>
+                                <p class="font-medium text-on-surface">{{ l.bookTitle }}</p>
+                                <p class="font-mono text-xs text-on-surface-variant">{{ l.bookCopyCode }}</p>
                               </div>
                             </div>
                           </td>
                           <td>{{ l.studentName }}</td>
                           <td>{{ l.loanDate | date: 'dd/MM/yyyy' }}</td>
-                          <td [class.text-red-800]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'">{{ l.dueDate | date: 'dd/MM/yyyy' }}</td>
+                          <td [class.text-status-danger]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'">{{ l.dueDate | date: 'dd/MM/yyyy' }}</td>
                           <td><app-badge [tone]="tone(l.status)">{{ l.status | label: statusLabels }}</app-badge></td>
                           <td>
                             <div class="flex justify-end gap-1">
                               <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Registrar devolución de ' + l.bookTitle" (click)="openAction('return', l)"><app-icon name="check" /></button>
                               <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Renovar ' + l.bookTitle" (click)="openAction('renew', l)"><app-icon name="refresh" /></button>
                               <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Devolver con daño ' + l.bookTitle" (click)="openAction('damaged', l)"><app-icon name="warning" /></button>
-                              <button type="button" class="btn btn-ghost btn-icon text-red-700 hover:bg-red-50" [attr.aria-label]="'Reportar pérdida de ' + l.bookTitle" (click)="openAction('lost', l)"><app-icon name="ban" /></button>
+                              <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Reportar pérdida de ' + l.bookTitle" (click)="openAction('lost', l)"><app-icon name="ban" /></button>
                             </div>
                           </td>
                         </tr>
@@ -258,12 +258,12 @@ const ACTION_TITLES: Record<ActionKind, string> = {
                       @for (l of all.value()?.data ?? []; track l.id) {
                         <tr>
                           <td>
-                            <p class="font-medium text-slate-900">{{ l.bookTitle }}</p>
-                            <p class="font-mono text-xs text-slate-600">{{ l.bookCopyCode }}</p>
+                            <p class="font-medium text-on-surface">{{ l.bookTitle }}</p>
+                            <p class="font-mono text-xs text-on-surface-variant">{{ l.bookCopyCode }}</p>
                           </td>
                           <td>
                             <p>{{ l.studentName }}</p>
-                            <p class="text-xs text-slate-600">{{ l.studentEmail }}</p>
+                            <p class="text-xs text-on-surface-variant">{{ l.studentEmail }}</p>
                           </td>
                           <td>{{ l.loanDate | date: 'dd/MM/yyyy' }}</td>
                           <td>{{ l.dueDate | date: 'dd/MM/yyyy' }}</td>
@@ -338,7 +338,7 @@ const ACTION_TITLES: Record<ActionKind, string> = {
             </app-field>
           }
           @if (a.kind === 'return') {
-            <p class="text-sm text-slate-700">Si la devolución es tardía se generará automáticamente una multa por atraso.</p>
+            <p class="text-sm text-on-surface-variant">Si la devolución es tardía se generará automáticamente una multa por atraso.</p>
           }
         </form>
         <ng-container modal-footer>

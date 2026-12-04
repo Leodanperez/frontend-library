@@ -3,12 +3,12 @@ import { Component, computed, input } from '@angular/core';
 export type Tone = 'slate' | 'green' | 'red' | 'amber' | 'blue' | 'indigo' | 'purple';
 
 const TONES: Record<Tone, string> = {
-  slate: 'bg-slate-100 text-slate-800',
+  slate: 'bg-surface-container-high text-on-surface',
   green: 'bg-emerald-100 text-emerald-900',
-  red: 'bg-red-100 text-red-900',
+  red: 'bg-error-container text-status-danger',
   amber: 'bg-amber-100 text-amber-900',
   blue: 'bg-sky-100 text-sky-900',
-  indigo: 'bg-indigo-100 text-indigo-900',
+  indigo: 'bg-primary-fixed text-primary-ink',
   purple: 'bg-purple-100 text-purple-900',
 };
 
@@ -16,7 +16,7 @@ const TONES: Record<Tone, string> = {
 @Component({
   selector: 'app-badge',
   host: { class: 'inline-flex' },
-  template: `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium" [class]="classes()"><ng-content /></span>`,
+  template: `<span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide whitespace-nowrap uppercase" [class]="classes()"><ng-content /></span>`,
 })
 export class Badge {
   readonly tone = input<Tone>('slate');

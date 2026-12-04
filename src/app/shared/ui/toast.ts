@@ -1,5 +1,12 @@
 import { Component, ElementRef, Service, effect, inject, signal, viewChild } from '@angular/core';
+import { LucideCircleAlert, LucideCircleCheck, LucideIconInput, LucideInfo } from '@lucide/angular';
 import { Icon } from './icon';
+
+const TOAST_STYLES: Record<ToastKind, { icon: LucideIconInput; accent: string; iconBox: string; bar: string }> = {
+  success: { icon: LucideCircleCheck, accent: 'border-l-status-active', iconBox: 'bg-status-active/15 text-status-active', bar: 'bg-status-active' },
+  error: { icon: LucideCircleAlert, accent: 'border-l-status-danger', iconBox: 'bg-status-danger/15 text-status-danger', bar: 'bg-status-danger' },
+  info: { icon: LucideInfo, accent: 'border-l-primary', iconBox: 'bg-primary/15 text-primary-ink', bar: 'bg-primary' },
+};
 
 export type ToastKind = 'success' | 'error' | 'info';
 
@@ -7,6 +14,7 @@ interface Toast {
   id: number;
   kind: ToastKind;
   message: string;
+  duration: number;
 }
 
 @Service()
@@ -32,7 +40,7 @@ export class ToastService {
 
   private push(kind: ToastKind, message: string, ms: number): void {
     const id = this.nextId++;
-    this.toasts.update((list) => [...list, { id, kind, message }]);
+    this.toasts.update((list) => [...list, { id, kind, message, duration: ms }]);
     setTimeout(() => this.dismiss(id), ms);
   }
 }
@@ -45,30 +53,29 @@ export class ToastService {
     <div
       #region
       popover="manual"
-      class="pointer-events-none fixed inset-auto right-4 top-4 z-[100] m-0 flex w-full max-w-sm flex-col gap-2 overflow-visible border-0 bg-transparent p-0"
+      class="pointer-events-none fixed inset-auto right-4 top-20 z-[100] m-0 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 overflow-visible border-0 bg-transparent p-0"
       role="region"
       aria-label="Notificaciones del sistema"
       aria-live="polite"
     >
       @for (t of service.toasts(); track t.id) {
         <div
-          class="pointer-events-auto flex items-start gap-3 rounded-xl border bg-white p-3 shadow-lg"
-          [class.border-emerald-300]="t.kind === 'success'"
-          [class.border-red-300]="t.kind === 'error'"
-          [class.border-slate-300]="t.kind === 'info'"
+          class="toast-in pointer-events-auto relative w-full overflow-hidden rounded-xl border border-l-4 border-outline-variant/40 bg-surface-container shadow-xl ring-1 ring-black/5"
+          [class]="styles[t.kind].accent"
           [attr.role]="t.kind === 'error' ? 'alert' : 'status'"
         >
-          <app-icon
-            class="mt-0.5"
-            [class.text-emerald-700]="t.kind === 'success'"
-            [class.text-red-700]="t.kind === 'error'"
-            [class.text-slate-700]="t.kind === 'info'"
-            [name]="t.kind === 'success' ? 'check' : t.kind === 'error' ? 'warning' : 'info'"
-          />
-          <p class="flex-1 text-sm text-slate-800">{{ t.message }}</p>
-          <button type="button" class="btn btn-ghost btn-icon -m-1 p-1" aria-label="Cerrar aviso" (click)="service.dismiss(t.id)">
-            <app-icon name="x" class="size-4" />
+          <div class="flex items-start gap-3 p-4 pr-10">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" [class]="styles[t.kind].iconBox">
+              <app-icon [name]="styles[t.kind].icon" [size]="20" />
+            </span>
+            <p class="min-w-0 flex-1 pt-1.5 text-sm font-medium wrap-break-word text-on-surface">{{ t.message }}</p>
+          </div>
+          <button type="button" class="btn-icon absolute right-2 top-2 size-8" aria-label="Cerrar aviso" (click)="service.dismiss(t.id)">
+            <app-icon name="x" [size]="16" />
           </button>
+          <div class="absolute inset-x-0 bottom-0 h-1 bg-surface-container-high" aria-hidden="true">
+            <div class="toast-progress h-full origin-left" [class]="styles[t.kind].bar" [style.animation-duration.ms]="t.duration"></div>
+          </div>
         </div>
       }
     </div>
@@ -76,6 +83,7 @@ export class ToastService {
 })
 export class ToastHost {
   protected readonly service = inject(ToastService);
+  protected readonly styles = TOAST_STYLES;
   private readonly region = viewChild.required<ElementRef<HTMLElement>>('region');
 
   constructor() {

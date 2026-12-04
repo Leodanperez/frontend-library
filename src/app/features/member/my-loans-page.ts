@@ -21,19 +21,20 @@ type Tab = 'all' | 'history';
   imports: [DatePipe, RouterLink, PageHeader, Pagination, Badge, BookCover, State, LabelPipe],
   template: `
     <app-page-header title="Mis préstamos" subtitle="Tus solicitudes, préstamos en curso y el historial de devoluciones.">
-      <a routerLink="/catalog" class="btn btn-primary">Buscar libros</a>
+      <a routerLink="/catalog" class="btn btn-primary w-full sm:w-auto">Buscar libros</a>
     </app-page-header>
 
-    <div class="mb-4 flex gap-1 border-b border-slate-200" role="tablist" aria-label="Mis préstamos">
+    <!-- Pestañas: pueden hacer scroll horizontal en pantallas muy angostas -->
+    <div class="mb-4 flex gap-1 overflow-x-auto border-b border-outline-variant" role="tablist" aria-label="Mis préstamos">
       @for (t of tabs; track t.id) {
         <button
           type="button"
           role="tab"
-          class="-mb-px border-b-2 px-4 py-2.5 text-sm font-medium"
-          [class.border-indigo-700]="tab() === t.id"
-          [class.text-indigo-800]="tab() === t.id"
+          class="-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium sm:px-4"
+          [class.border-primary]="tab() === t.id"
+          [class.text-primary-ink]="tab() === t.id"
           [class.border-transparent]="tab() !== t.id"
-          [class.text-slate-700]="tab() !== t.id"
+          [class.text-on-surface-variant]="tab() !== t.id"
           [attr.aria-selected]="tab() === t.id"
           [attr.tabindex]="tab() === t.id ? 0 : -1"
           [id]="'my-tab-' + t.id"
@@ -45,7 +46,7 @@ type Tab = 'all' | 'history';
       }
     </div>
 
-    <section id="my-loans-panel" role="tabpanel" class="card" [attr.aria-labelledby]="'my-tab-' + tab()">
+    <section id="my-loans-panel" role="tabpanel" class="card overflow-hidden" [attr.aria-labelledby]="'my-tab-' + tab()">
       @if (list.isLoading()) {
         <app-state kind="loading" />
       } @else if (list.error()) {
@@ -55,36 +56,46 @@ type Tab = 'all' | 'history';
       } @else if (rows().length === 0) {
         <app-state icon="swap" [message]="tab() === 'history' ? 'Aún no has devuelto ningún libro' : 'Aún no tienes préstamos'" />
       } @else {
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-outline-variant">
           @for (l of rows(); track l.id) {
-            <li class="flex flex-wrap items-center gap-4 px-5 py-4">
+            <!-- Móvil: portada + info, acciones debajo a todo el ancho. Desde sm: acciones a la derecha -->
+            <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 p-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-4 sm:px-5 sm:py-4">
               <app-book-cover [src]="l.coverUrl" [alt]="'Portada de ' + l.bookTitle" [width]="44" [height]="62" />
-              <div class="min-w-0 flex-1">
-                <p class="font-medium text-slate-900">{{ l.bookTitle }}</p>
-                <p class="font-mono text-xs text-slate-600">{{ l.bookCopyCode }}</p>
-                <p class="mt-1 text-sm text-slate-700">
-                  Solicitado: {{ l.loanDate | date: 'dd/MM/yyyy' }} ·
+              <div class="min-w-0">
+                <p class="line-clamp-2 wrap-break-word font-medium text-on-surface">{{ l.bookTitle }}</p>
+                <p class="font-mono text-xs text-on-surface-variant">{{ l.bookCopyCode }}</p>
+                <p class="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-on-surface-variant">
+                  <span>Solicitado: {{ l.loanDate | date: 'dd/MM/yyyy' }}</span>
                   @if (l.returnDate) {
-                    Devuelto: {{ l.returnDate | date: 'dd/MM/yyyy' }}
+                    <span>Devuelto: {{ l.returnDate | date: 'dd/MM/yyyy' }}</span>
                   } @else {
-                    <span [class.text-red-800]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'">Vence: {{ l.dueDate | date: 'dd/MM/yyyy' }}</span>
+                    <span [class.text-status-danger]="l.status === 'OVERDUE'" [class.font-semibold]="l.status === 'OVERDUE'">Vence: {{ l.dueDate | date: 'dd/MM/yyyy' }}</span>
                   }
                   @if ((l.renewalCount ?? 0) > 0) {
-                    · {{ l.renewalCount }} renovación(es)
+                    <span>{{ l.renewalCount }} renovación(es)</span>
                   }
                 </p>
               </div>
-              <app-badge [tone]="tone(l.status)">{{ l.status | label: statusLabels }}</app-badge>
-              @if (l.status === 'REQUESTED') {
-                <button type="button" class="btn btn-secondary btn-sm" [attr.aria-label]="'Cancelar solicitud de ' + l.bookTitle" (click)="cancel(l)">Cancelar solicitud</button>
-              }
+              <div class="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-1 sm:justify-end">
+                <app-badge [tone]="tone(l.status)">{{ l.status | label: statusLabels }}</app-badge>
+                @if (l.status === 'REQUESTED') {
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm flex-1 sm:flex-none"
+                    [attr.aria-label]="'Cancelar solicitud de ' + l.bookTitle"
+                    (click)="cancel(l)"
+                  >
+                    Cancelar solicitud
+                  </button>
+                }
+              </div>
             </li>
           }
         </ul>
         <app-pagination [(page)]="page" [lastPage]="data()?.lastPage ?? 1" [total]="data()?.total ?? 0" [perPage]="perPage" />
       }
     </section>
-    <p class="mt-3 text-xs text-slate-600">Para renovar un préstamo acércate al mostrador de la biblioteca.</p>
+    <p class="mt-3 text-pretty text-xs text-on-surface-variant">Para renovar un préstamo acércate al mostrador de la biblioteca.</p>
   `,
 })
 export class MyLoansPage {

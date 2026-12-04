@@ -12,10 +12,10 @@ import { ChangePasswordForm } from './change-password-form';
     <main class="grid min-h-dvh place-items-center px-4 py-10">
       <div class="card w-full max-w-md p-8">
         <div class="mb-6 flex items-center gap-3">
-          <span class="grid size-11 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><app-icon name="key" class="size-6" /></span>
+          <span class="grid size-11 place-items-center rounded-xl bg-primary-fixed text-primary-ink"><app-icon name="key" class="size-6" /></span>
           <div>
-            <h1 class="text-xl font-semibold text-slate-900">Cambia tu contraseña</h1>
-            <p class="text-sm text-slate-600">Por seguridad, debes definir una contraseña nueva antes de continuar.</p>
+            <h1 class="text-xl font-semibold text-on-surface">Cambia tu contraseña</h1>
+            <p class="text-sm text-on-surface-variant">Por seguridad, debes definir una contraseña nueva antes de continuar.</p>
           </div>
         </div>
         <app-change-password-form (changed)="onChanged()" />

@@ -22,7 +22,7 @@ import { ToastService } from '../../shared/ui/toast';
     <app-page-header title="Reservas" subtitle="Cola de espera de libros sin ejemplares disponibles. Cuando se libera un ejemplar se aparta para el primero de la cola." />
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-64 flex-1">
           <label class="label" for="res-user">Usuario</label>
           <app-combobox inputId="res-user" placeholder="Todos los usuarios" [search]="lookups.searchUsers" [value]="userFilter()" (valueChange)="onUser($event)" />
@@ -67,10 +67,10 @@ import { ToastService } from '../../shared/ui/toast';
             <tbody>
               @for (r of rows(); track r.id) {
                 <tr>
-                  <td class="font-medium text-slate-900">{{ r.bookTitle }}</td>
+                  <td class="font-medium text-on-surface">{{ r.bookTitle }}</td>
                   <td>{{ r.userName }}</td>
                   <td><app-badge [tone]="tone(r.status)">{{ r.status | label: statusLabels }}</app-badge></td>
-                  <td class="text-sm text-slate-700">
+                  <td class="text-sm text-on-surface-variant">
                     @switch (r.status) {
                       @case ('WAITING') {
                         Puesto {{ r.queuePosition }} en la cola

@@ -57,11 +57,11 @@ const emptyModel = (): CopyModel => ({
     </app-page-header>
 
     <section class="card">
-      <div class="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+      <div class="flex flex-wrap items-end gap-3 border-b border-outline-variant p-4">
         <div class="min-w-56 flex-1">
           <label class="label" for="copy-search">Buscar</label>
           <div class="relative">
-            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" />
             <input id="copy-search" type="search" class="input pl-9" placeholder="Código o ubicación…" [value]="search()" (input)="onSearch($event)" />
           </div>
         </div>
@@ -86,7 +86,7 @@ const emptyModel = (): CopyModel => ({
       </div>
 
       @if (bookId()) {
-        <div class="flex items-center gap-2 border-b border-slate-200 bg-indigo-50 px-4 py-2 text-sm text-indigo-900">
+        <div class="flex items-center gap-2 border-b border-outline-variant bg-primary-fixed px-4 py-2 text-sm text-primary-ink">
           <app-icon name="book" class="size-4" />
           Mostrando ejemplares de: <strong>{{ filterBook.value()?.title ?? 'libro seleccionado' }}</strong>
           <button type="button" class="btn btn-ghost btn-sm ml-auto" (click)="clearBookFilter()">Quitar filtro</button>
@@ -138,7 +138,7 @@ const emptyModel = (): CopyModel => ({
                         <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Marcar ' + c.code + ' como perdido'" (click)="markLost(c)"><app-icon name="ban" /></button>
                       }
                       @if (auth.isAdmin()) {
-                        <button type="button" class="btn btn-ghost btn-icon text-red-700 hover:bg-red-50" [attr.aria-label]="'Eliminar ejemplar ' + c.code" (click)="remove(c)"><app-icon name="trash" /></button>
+                        <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ejemplar ' + c.code" (click)="remove(c)"><app-icon name="trash" /></button>
                       }
                     </div>
                   </td>
@@ -157,7 +157,7 @@ const emptyModel = (): CopyModel => ({
           <div class="sm:col-span-2">
             @if (editing(); as e) {
               <p class="label">Libro</p>
-              <p class="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-800">{{ e.bookTitle }}</p>
+              <p class="rounded-lg bg-surface-container-high px-3 py-2 text-sm text-on-surface">{{ e.bookTitle }}</p>
             } @else {
               <app-field label="Libro" for="c-book" [required]="true" [error]="errorOf(copyForm.book)">
                 <app-combobox inputId="c-book" placeholder="Busca un libro por título…" [search]="lookups.searchBooks" [formField]="copyForm.book" />

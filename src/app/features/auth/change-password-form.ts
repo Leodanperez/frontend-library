@@ -11,7 +11,7 @@ import { ToastService } from '../../shared/ui/toast';
   imports: [FormRoot, FormField, Field],
   template: `
     @if (serverError()) {
-      <p class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="alert">{{ serverError() }}</p>
+      <p class="mb-4 rounded-lg border border-status-danger/40 bg-error-container p-3 text-sm text-status-danger" role="alert">{{ serverError() }}</p>
     }
     <form [formRoot]="passwordForm" class="space-y-4" novalidate>
       <app-field label="Contraseña actual" for="currentPassword" [required]="true" [error]="errorOf(passwordForm.currentPassword)">

@@ -19,13 +19,13 @@ import { ToastService } from '../../shared/ui/toast';
   imports: [DatePipe, RouterLink, PageHeader, Pagination, Badge, Icon, State, LabelPipe],
   template: `
     <app-page-header title="Mis reservas" subtitle="Libros que esperas. Cuando se libera un ejemplar tienes 48 horas para pedirlo.">
-      <a routerLink="/catalog" class="btn btn-primary">Buscar libros</a>
+      <a routerLink="/catalog" class="btn btn-primary w-full sm:w-auto">Buscar libros</a>
     </app-page-header>
 
-    <section class="card">
-      <div class="border-b border-slate-200 p-4">
+    <section class="card overflow-hidden">
+      <div class="border-b border-outline-variant p-3 sm:p-4">
         <label class="label" for="my-res-status">Estado</label>
-        <select id="my-res-status" class="input max-w-xs" (change)="onStatus($event)">
+        <select id="my-res-status" class="input w-full sm:max-w-xs" (change)="onStatus($event)">
           <option value="">Todas</option>
           @for (s of statuses; track s) {
             <option [value]="s">{{ s | label: statusLabels }}</option>
@@ -42,12 +42,16 @@ import { ToastService } from '../../shared/ui/toast';
       } @else if (rows().length === 0) {
         <app-state icon="bookmark" message="No tienes reservas" />
       } @else {
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-outline-variant">
           @for (r of rows(); track r.id) {
-            <li class="flex flex-wrap items-center gap-4 px-5 py-4" [class.bg-emerald-50]="r.status === 'READY'">
-              <div class="min-w-0 flex-1">
-                <p class="font-medium text-slate-900">{{ r.bookTitle }}</p>
-                <p class="mt-1 text-sm text-slate-700">
+            <!-- Móvil: info arriba y acciones debajo. Desde sm: acciones a la derecha -->
+            <li
+              class="grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:px-5 sm:py-4"
+              [class.bg-emerald-50]="r.status === 'READY'"
+            >
+              <div class="min-w-0">
+                <p class="wrap-break-word font-medium text-on-surface">{{ r.bookTitle }}</p>
+                <p class="mt-1 text-pretty text-sm text-on-surface-variant">
                   @switch (r.status) {
                     @case ('WAITING') {
                       Estás en el puesto <strong>{{ r.queuePosition }}</strong> de la cola.
@@ -62,15 +66,29 @@ import { ToastService } from '../../shared/ui/toast';
                   }
                 </p>
               </div>
-              <app-badge [tone]="tone(r.status)">{{ r.status | label: statusLabels }}</app-badge>
-              @if (r.status === 'READY') {
-                <a routerLink="/catalog" [queryParams]="{ book: r.bookId }" class="btn btn-primary btn-sm" [attr.aria-label]="'Solicitar el ejemplar apartado de ' + r.bookTitle">
-                  <app-icon name="swap" class="size-4" /> Pedir ahora
-                </a>
-              }
-              @if (r.status === 'WAITING' || r.status === 'READY') {
-                <button type="button" class="btn btn-secondary btn-sm" [attr.aria-label]="'Cancelar reserva de ' + r.bookTitle" (click)="cancel(r)">Cancelar</button>
-              }
+              <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+                <app-badge [tone]="tone(r.status)">{{ r.status | label: statusLabels }}</app-badge>
+                @if (r.status === 'READY') {
+                  <a
+                    routerLink="/catalog"
+                    [queryParams]="{ book: r.bookId }"
+                    class="btn btn-primary btn-sm flex-1 sm:flex-none"
+                    [attr.aria-label]="'Solicitar el ejemplar apartado de ' + r.bookTitle"
+                  >
+                    <app-icon name="swap" class="size-4" /> Pedir ahora
+                  </a>
+                }
+                @if (r.status === 'WAITING' || r.status === 'READY') {
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm flex-1 sm:flex-none"
+                    [attr.aria-label]="'Cancelar reserva de ' + r.bookTitle"
+                    (click)="cancel(r)"
+                  >
+                    Cancelar
+                  </button>
+                }
+              </div>
             </li>
           }
         </ul>

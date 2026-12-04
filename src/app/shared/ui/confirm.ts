@@ -1,4 +1,5 @@
 import { Component, Service, inject, signal } from '@angular/core';
+import { Icon } from './icon';
 import { Modal } from './modal';
 
 export interface ConfirmOptions {
@@ -33,11 +34,19 @@ export class ConfirmService {
 /** Se declara una sola vez en la raíz de la app. */
 @Component({
   selector: 'app-confirm-host',
-  imports: [Modal],
+  imports: [Modal, Icon],
   template: `
     @if (service.pending(); as c) {
       <app-modal [title]="c.title" size="sm" (closed)="service.resolve(false)">
-        <p class="text-sm text-slate-700">{{ c.message }}</p>
+        <div class="flex items-start gap-4">
+          <span
+            class="flex size-11 shrink-0 items-center justify-center rounded-xl"
+            [class]="c.danger ? 'bg-status-danger/10 text-status-danger' : 'bg-primary-fixed text-primary-ink'"
+          >
+            <app-icon [name]="c.danger ? 'warning' : 'info'" [size]="22" />
+          </span>
+          <p class="pt-2.5 text-sm text-on-surface-variant">{{ c.message }}</p>
+        </div>
         <ng-container modal-footer>
           <button type="button" class="btn btn-secondary" (click)="service.resolve(false)">
             {{ c.cancelText ?? 'Cancelar' }}

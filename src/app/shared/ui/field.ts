@@ -17,15 +17,15 @@ export function errorOf(field: FieldTree<unknown>): string | null {
     <label class="label" [for]="for()">
       {{ label() }}
       @if (required()) {
-        <span class="text-red-700" aria-hidden="true"> *</span>
+        <span class="text-status-danger" aria-hidden="true"></span>
         <span class="sr-only">(obligatorio)</span>
       }
     </label>
     <ng-content />
     @if (error()) {
-      <p class="mt-1 text-xs font-medium text-red-700" role="alert" [id]="for() + '-error'">{{ error() }}</p>
+      <p class="error" role="alert" [id]="for() + '-error'">{{ error() }}</p>
     } @else if (hint()) {
-      <p class="mt-1 text-xs text-slate-600" [id]="for() + '-hint'">{{ hint() }}</p>
+      <p class="hint" [id]="for() + '-hint'">{{ hint() }}</p>
     }
   `,
 })

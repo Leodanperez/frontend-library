@@ -39,13 +39,13 @@ interface Kpi {
           <article class="card flex items-start gap-4 p-5">
             <span class="grid size-11 shrink-0 place-items-center rounded-xl" [class]="k.tone"><app-icon [name]="k.icon" class="size-6" /></span>
             <div class="min-w-0">
-              <p class="text-sm text-slate-700">{{ k.label }}</p>
-              <p class="text-2xl font-semibold tracking-tight text-slate-900">{{ k.value }}</p>
+              <p class="text-sm text-on-surface-variant">{{ k.label }}</p>
+              <p class="text-2xl font-semibold tracking-tight text-on-surface">{{ k.value }}</p>
               @if (k.hint) {
-                <p class="text-xs text-slate-600">{{ k.hint }}</p>
+                <p class="text-xs text-on-surface-variant">{{ k.hint }}</p>
               }
               @if (k.link) {
-                <a [routerLink]="k.link" class="mt-1 inline-block text-xs font-medium text-indigo-800 underline-offset-2 hover:underline">Ver detalle</a>
+                <a [routerLink]="k.link" class="mt-1 inline-block text-xs font-medium text-primary-ink underline-offset-2 hover:underline">Ver detalle</a>
               }
             </div>
           </article>
@@ -54,7 +54,7 @@ interface Kpi {
 
       <div class="mt-6 grid gap-6 xl:grid-cols-3">
         <section class="card p-5 xl:col-span-2" aria-labelledby="chart-loans">
-          <h2 id="chart-loans" class="text-base font-semibold text-slate-900">Préstamos de los últimos 30 días</h2>
+          <h2 id="chart-loans" class="text-base font-semibold text-on-surface">Préstamos de los últimos 30 días</h2>
           @if (period.value(); as p) {
             @if (p.length > 0) {
               <app-bar-chart class="mt-4" [items]="periodItems()" caption="Préstamos por día" />
@@ -67,19 +67,19 @@ interface Kpi {
         </section>
 
         <section class="card p-5" aria-labelledby="chart-copies">
-          <h2 id="chart-copies" class="text-base font-semibold text-slate-900">Ejemplares por estado</h2>
+          <h2 id="chart-copies" class="text-base font-semibold text-on-surface">Ejemplares por estado</h2>
           <app-hbars class="mt-4" [items]="copyItems()" />
         </section>
 
         <section class="card p-5" aria-labelledby="top-books">
-          <h2 id="top-books" class="text-base font-semibold text-slate-900">Más prestados (30 días)</h2>
+          <h2 id="top-books" class="text-base font-semibold text-on-surface">Más prestados (30 días)</h2>
           <app-hbars class="mt-4" [items]="topItems()" barClass="bg-emerald-600" />
         </section>
 
         <section class="card overflow-hidden xl:col-span-2" aria-labelledby="overdue-title">
           <div class="flex items-center justify-between px-5 pt-5">
-            <h2 id="overdue-title" class="text-base font-semibold text-slate-900">Préstamos vencidos</h2>
-            <a routerLink="/reports" class="text-xs font-medium text-indigo-800 underline-offset-2 hover:underline">Ver reporte completo</a>
+            <h2 id="overdue-title" class="text-base font-semibold text-on-surface">Préstamos vencidos</h2>
+            <a routerLink="/reports" class="text-xs font-medium text-primary-ink underline-offset-2 hover:underline">Ver reporte completo</a>
           </div>
           @if ((overdue.value()?.data ?? []).length === 0) {
             <app-state icon="check" message="No hay préstamos vencidos" />
@@ -101,7 +101,7 @@ interface Kpi {
                       <td>{{ o.userName }}</td>
                       <td>{{ o.bookTitle }}</td>
                       <td>{{ o.dueDate | date: 'dd/MM/yyyy' }}</td>
-                      <td class="font-semibold text-red-800">{{ o.daysOverdue }} d</td>
+                      <td class="font-semibold text-status-danger">{{ o.daysOverdue }} d</td>
                     </tr>
                   }
                 </tbody>
@@ -137,14 +137,14 @@ export class DashboardPage {
     const d = this.summary.value();
     if (!d) return [];
     return [
-      { label: 'Usuarios activos', value: String(d.activeUsers), icon: 'users', tone: 'bg-indigo-100 text-indigo-800', link: '/users' },
+      { label: 'Usuarios activos', value: String(d.activeUsers), icon: 'users', tone: 'bg-primary-fixed text-primary-ink', link: '/users' },
       { label: 'Libros en catálogo', value: String(d.activeBooks), icon: 'book', tone: 'bg-sky-100 text-sky-800', link: '/books', hint: `${d.totalCopies} ejemplares` },
       { label: 'Préstamos activos', value: String(d.activeLoans), icon: 'swap', tone: 'bg-emerald-100 text-emerald-800', link: '/loans', hint: `${d.loansLast30Days} en los últimos 30 días` },
-      { label: 'Préstamos vencidos', value: String(d.overdueLoans), icon: 'clock', tone: d.overdueLoans > 0 ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700' },
-      { label: 'Solicitudes por aprobar', value: String(d.pendingRequests), icon: 'bell', tone: d.pendingRequests > 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700', link: '/loans' },
+      { label: 'Préstamos vencidos', value: String(d.overdueLoans), icon: 'clock', tone: d.overdueLoans > 0 ? 'bg-error-container text-status-danger' : 'bg-surface-container-high text-on-surface-variant' },
+      { label: 'Solicitudes por aprobar', value: String(d.pendingRequests), icon: 'bell', tone: d.pendingRequests > 0 ? 'bg-amber-100 text-amber-900' : 'bg-surface-container-high text-on-surface-variant', link: '/loans' },
       { label: 'Reservas', value: String(d.waitingReservations + d.readyReservations), icon: 'bookmark', tone: 'bg-purple-100 text-purple-800', link: '/reservations', hint: `${d.waitingReservations} en espera · ${d.readyReservations} listas` },
-      { label: 'Multas pendientes', value: String(d.pendingFinesCount), icon: 'cash', tone: d.pendingFinesCount > 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700', link: '/fines' },
-      { label: 'Deuda por cobrar', value: this.money(d.pendingFinesAmount), icon: 'cash', tone: 'bg-slate-100 text-slate-700' },
+      { label: 'Multas pendientes', value: String(d.pendingFinesCount), icon: 'cash', tone: d.pendingFinesCount > 0 ? 'bg-amber-100 text-amber-900' : 'bg-surface-container-high text-on-surface-variant', link: '/fines' },
+      { label: 'Deuda por cobrar', value: this.money(d.pendingFinesAmount), icon: 'cash', tone: 'bg-surface-container-high text-on-surface-variant' },
     ];
   });
 
