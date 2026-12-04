@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ConfirmHost } from './shared/ui/confirm';
+import { ToastHost } from './shared/ui/toast';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastHost, ConfirmHost],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: `
+    <router-outlet />
+    <app-toast-host />
+    <app-confirm-host />
+  `,
 })
-export class App {
-  protected readonly title = signal('frontend-library');
-}
+export class App { }
