@@ -2,9 +2,9 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormField, FormRoot, disabled, form, maxLength, required, validate } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { ApiService, cleanParams } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Lookups } from '../../core/lookups';
+import { ApiService, cleanParams } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Lookups } from '@core/lookups';
 import {
   Book,
   BookCopy,
@@ -14,20 +14,20 @@ import {
   CopyStatus,
   Option,
   Paginated,
-} from '../../core/models';
-import { debounced, errorMessage, toId } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { Combobox } from '../../shared/ui/combobox';
-import { ConfirmService } from '../../shared/ui/confirm';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
-import { Tooltip } from '../../shared/ui/tooltip';
+} from '@core/models';
+import { debounced, errorMessage, toId } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { Combobox } from '@shared/ui/combobox';
+import { ConfirmService } from '@shared/ui/confirm';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
+import { Tooltip } from '@shared/ui/tooltip';
 
 interface CopyModel {
   book: Option | null;
@@ -324,14 +324,14 @@ export class CopiesPage {
     this.model.set(
       copy
         ? {
-            book: { id: copy.bookId, label: copy.bookTitle },
-            code: copy.code,
-            status: copy.status,
-            condition: copy.condition,
-            acquisitionDate: copy.acquisitionDate ?? '',
-            price: copy.price,
-            locationId: copy.locationId ? String(copy.locationId) : '',
-          }
+          book: { id: copy.bookId, label: copy.bookTitle },
+          code: copy.code,
+          status: copy.status,
+          condition: copy.condition,
+          acquisitionDate: copy.acquisitionDate ?? '',
+          price: copy.price,
+          locationId: copy.locationId ? String(copy.locationId) : '',
+        }
         : emptyModel(),
     );
     this.copyForm().reset();

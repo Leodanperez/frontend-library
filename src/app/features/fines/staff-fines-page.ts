@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormField, FormRoot, form, maxLength, min, required, validate } from '@angular/forms/signals';
-import { ApiService, cleanParams } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Lookups } from '../../core/lookups';
+import { ApiService, cleanParams } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Lookups } from '@core/lookups';
 import {
   FINE_STATUS_LABELS,
   FINE_TYPE_LABELS,
@@ -15,21 +15,21 @@ import {
   LoanSummary,
   Option,
   Paginated,
-} from '../../core/models';
-import { emptyToNull, errorMessage } from '../../core/utils';
+} from '@core/models';
+import { emptyToNull, errorMessage } from '@core/utils';
 
 /** Estados de préstamo que sí implican que el libro se entregó (y por tanto se puede multar). */
 const FINEABLE_STATUSES = new Set(['PENDING', 'OVERDUE', 'RETURNED', 'LOST']);
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { Combobox } from '../../shared/ui/combobox';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { Combobox } from '@shared/ui/combobox';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 const PAYMENT_METHODS: Record<string, string> = {
   CASH: 'Efectivo',

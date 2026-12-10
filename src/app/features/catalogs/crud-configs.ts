@@ -7,9 +7,9 @@ import {
   Location,
   Publisher,
   STAFF_ROLES,
-} from '../../core/models';
-import { Lookups } from '../../core/lookups';
-import { defineCrud, numberOrNull, text, textOrNull } from '../../shared/crud/crud.types';
+} from '@core/models';
+import { Lookups } from '@core/lookups';
+import { defineCrud, numberOrNull, text, textOrNull } from '@shared/crud/crud.types';
 
 const dash = (v: string | number | null | undefined): string => (v === null || v === undefined || v === '' ? '—' : String(v));
 

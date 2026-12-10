@@ -1,15 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { ApiService, cleanParams } from '../../core/api';
-import { FINE_STATUS_LABELS, FINE_TYPE_LABELS, Fine, FineStatus, Paginated } from '../../core/models';
-import { errorMessage } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
+import { ApiService, cleanParams } from '@core/api';
+import { FINE_STATUS_LABELS, FINE_TYPE_LABELS, Fine, FineStatus, Paginated } from '@core/models';
+import { errorMessage } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
 
 @Component({
   selector: 'app-my-fines-page',

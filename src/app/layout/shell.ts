@@ -13,17 +13,17 @@ import {
   LucideUserRound,
 } from '@lucide/angular';
 import { filter } from 'rxjs';
-import { AuthStore } from '../core/auth.store';
-import { BreadcrumbService } from '../core/breadcrumbs';
-import { CommandPaletteService } from '../core/command-palette';
-import { ROLE_LABELS } from '../core/models';
-import { NotificationStream } from '../core/notification-stream';
-import { navFor } from '../core/nav';
-import { SidebarService } from '../core/sidebar';
-import { Theme } from '../core/theme';
-import { Breadcrumbs } from '../shared/ui/breadcrumbs';
-import { Icon } from '../shared/ui/icon';
-import { Tooltip } from '../shared/ui/tooltip';
+import { AuthStore } from '@core/auth.store';
+import { BreadcrumbService } from '@core/breadcrumbs';
+import { CommandPaletteService } from '@core/command-palette';
+import { ROLE_LABELS } from '@core/models';
+import { NotificationStream } from '@core/notification-stream';
+import { navFor } from '@core/nav';
+import { SidebarService } from '@core/sidebar';
+import { Theme } from '@core/theme';
+import { Breadcrumbs } from '@shared/ui/breadcrumbs';
+import { Icon } from '@shared/ui/icon';
+import { Tooltip } from '@shared/ui/tooltip';
 
 /** Estructura común: barra lateral según el rol, cabecera con notificaciones y contenido. */
 @Component({
@@ -39,7 +39,7 @@ import { Tooltip } from '../shared/ui/tooltip';
   template: `
     <a
       href="#main"
-      class="sr-only z-[200] rounded-lg bg-surface-container px-4 py-2 text-sm font-medium text-primary-ink shadow-card focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      class="sr-only z-200 rounded-lg bg-surface-container px-4 py-2 text-sm font-medium text-primary-ink shadow-card focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       (click)="skipToContent($event)"
     >
       Saltar al contenido

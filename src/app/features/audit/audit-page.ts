@@ -1,13 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { ApiService, cleanParams } from '../../core/api';
-import { AuditLog, Paginated } from '../../core/models';
-import { errorMessage } from '../../core/utils';
-import { Badge, Tone } from '../../shared/ui/badge';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
+import { ApiService, cleanParams } from '@core/api';
+import { AuditLog, Paginated } from '@core/models';
+import { errorMessage } from '@core/utils';
+import { Badge, Tone } from '@shared/ui/badge';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
 
 const RESOURCES: Record<string, string> = {
   auth: 'Autenticación',

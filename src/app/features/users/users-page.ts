@@ -1,9 +1,9 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, FormRoot, email, form, maxLength, required, validate } from '@angular/forms/signals';
-import { ApiService, cleanParams } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Lookups } from '../../core/lookups';
+import { ApiService, cleanParams } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Lookups } from '@core/lookups';
 import {
   ACADEMIC_STATUS_LABELS,
   AcademicStatus,
@@ -12,19 +12,19 @@ import {
   ROLE_LABELS,
   Role,
   User,
-} from '../../core/models';
-import { debounced, emptyToNull, errorMessage, toId } from '../../core/utils';
-import { LabelPipe } from '../../shared/pipes';
-import { Badge } from '../../shared/ui/badge';
-import { ConfirmService } from '../../shared/ui/confirm';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
-import { Tooltip } from '../../shared/ui/tooltip';
+} from '@core/models';
+import { debounced, emptyToNull, errorMessage, toId } from '@core/utils';
+import { LabelPipe } from '@shared/pipes';
+import { Badge } from '@shared/ui/badge';
+import { ConfirmService } from '@shared/ui/confirm';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
+import { Tooltip } from '@shared/ui/tooltip';
 
 const PHONE = /^[+]?[0-9\s\-().]{7,20}$/;
 
@@ -385,21 +385,21 @@ export class UsersPage {
     this.model.set(
       user
         ? {
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email,
-            password: '',
-            role: user.role,
-            phone: user.phone ?? '',
-            address: user.address ?? '',
-            birthDate: user.birthDate ?? '',
-            documentNumber: user.documentNumber ?? '',
-            institutionalCode: user.institutionalCode ?? '',
-            careerId: user.careerId ? String(user.careerId) : '',
-            semester: user.semester,
-            academicStatus: user.academicStatus ?? 'ACTIVE',
-            active: user.active,
-          }
+          firstName: user.firstName,
+          lastName: user.lastName,
+          email: user.email,
+          password: '',
+          role: user.role,
+          phone: user.phone ?? '',
+          address: user.address ?? '',
+          birthDate: user.birthDate ?? '',
+          documentNumber: user.documentNumber ?? '',
+          institutionalCode: user.institutionalCode ?? '',
+          careerId: user.careerId ? String(user.careerId) : '',
+          semester: user.semester,
+          academicStatus: user.academicStatus ?? 'ACTIVE',
+          active: user.active,
+        }
         : emptyModel(),
     );
     this.userForm().reset();

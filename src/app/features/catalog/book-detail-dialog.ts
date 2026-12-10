@@ -2,17 +2,17 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormField, FormRoot, form, required, validate } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
-import { ApiService } from '../../core/api';
-import { BookDetail, COPY_STATUS_LABELS, LoanPolicy } from '../../core/models';
-import { dateInDays, emptyToNull, endOfDay, errorMessage } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { BookCover } from '../../shared/ui/book-cover';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+import { ApiService } from '@core/api';
+import { BookDetail, COPY_STATUS_LABELS, LoanPolicy } from '@core/models';
+import { dateInDays, emptyToNull, endOfDay, errorMessage } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { BookCover } from '@shared/ui/book-cover';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 /** Detalle de un libro del catálogo con la acción de pedirlo en préstamo o reservarlo. */
 @Component({

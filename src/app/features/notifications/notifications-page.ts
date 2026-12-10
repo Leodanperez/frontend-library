@@ -1,15 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { ApiService, cleanParams } from '../../core/api';
-import { AppNotification, NotificationType, Paginated } from '../../core/models';
-import { NotificationStream } from '../../core/notification-stream';
-import { errorMessage } from '../../core/utils';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+import { ApiService, cleanParams } from '@core/api';
+import { AppNotification, NotificationType, Paginated } from '@core/models';
+import { NotificationStream } from '@core/notification-stream';
+import { errorMessage } from '@core/utils';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 const ICONS: Record<NotificationType, string> = {
   LOAN_APPROVED: 'check',

@@ -6,17 +6,17 @@ import { ApexOptions } from 'apexcharts';
 import { ChartConfiguration } from 'chart.js';
 import { ChartComponent } from 'ng-apexcharts';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
-import { ApiService } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Theme } from '../../core/theme';
-import { LOAN_STATUS_LABELS, LoanPolicy, MyLoan, MyLoanSummary, Paginated } from '../../core/models';
-import { errorMessage } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { BookCover } from '../../shared/ui/book-cover';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { State } from '../../shared/ui/state';
+import { ApiService } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Theme } from '@core/theme';
+import { LOAN_STATUS_LABELS, LoanPolicy, MyLoan, MyLoanSummary, Paginated } from '@core/models';
+import { errorMessage } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { BookCover } from '@shared/ui/book-cover';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { State } from '@shared/ui/state';
 
 @Component({
   selector: 'app-member-home-page',
@@ -209,7 +209,7 @@ export class MemberHomePage {
       x: { ticks: { color: this.text(), precision: 0 }, grid: { color: this.gridColor() } },
       y: { ticks: { color: this.text() }, grid: { display: false } },
     },
-  }));  protected msg(err: unknown): string {
+  })); protected msg(err: unknown): string {
     return errorMessage(err);
   }
 }

@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { ApiService } from '../../core/api';
+import { ApiService } from '@core/api';
 import {
   COPY_STATUS_LABELS,
   FINE_STATUS_LABELS,
@@ -11,15 +11,15 @@ import {
   Paginated,
   PeriodCount,
   TopBook,
-} from '../../core/models';
-import { dateInDays, errorMessage } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { BarChart, HBars } from '../../shared/ui/charts';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+} from '@core/models';
+import { dateInDays, errorMessage } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { BarChart, HBars } from '@shared/ui/charts';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 @Component({
   selector: 'app-reports-page',

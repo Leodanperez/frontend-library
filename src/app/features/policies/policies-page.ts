@@ -1,17 +1,17 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, min, required } from '@angular/forms/signals';
-import { ApiService } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { LoanPolicy, ROLE_LABELS } from '../../core/models';
-import { errorMessage } from '../../core/utils';
-import { LabelPipe, MoneyPipe } from '../../shared/pipes';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { PageHeader } from '../../shared/ui/page-header';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+import { ApiService } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { LoanPolicy, ROLE_LABELS } from '@core/models';
+import { errorMessage } from '@core/utils';
+import { LabelPipe, MoneyPipe } from '@shared/pipes';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 @Component({
   selector: 'app-policies-page',

@@ -1,10 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { AuthStore } from '../../core/auth.store';
-import { ACADEMIC_STATUS_LABELS, ROLE_LABELS } from '../../core/models';
-import { LabelPipe } from '../../shared/pipes';
-import { PageHeader } from '../../shared/ui/page-header';
-import { ChangePasswordForm } from '../auth/change-password-form';
+import { AuthStore } from '@core/auth.store';
+import { ACADEMIC_STATUS_LABELS, ROLE_LABELS } from '@core/models';
+import { ChangePasswordForm } from '@features/auth/change-password-form';
+import { LabelPipe } from '@shared/pipes';
+import { PageHeader } from '@shared/ui/page-header';
 
 @Component({
   selector: 'app-profile-page',

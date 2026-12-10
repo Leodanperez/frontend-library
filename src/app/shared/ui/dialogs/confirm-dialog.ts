@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Icon } from '../icon';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { LucideCircle, LucideInfo, LucideTriangle, LucideX } from '@lucide/angular';
+import { Icon } from '../icon';
 import { Tooltip } from '../tooltip';
 
 export type DialogTone = 'primary' | 'danger' | 'warning';

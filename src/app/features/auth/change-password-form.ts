@@ -1,9 +1,9 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormField, FormRoot, form, minLength, required, validate } from '@angular/forms/signals';
-import { ApiService } from '../../core/api';
-import { errorMessage } from '../../core/utils';
-import { Field, errorOf } from '../../shared/ui/field';
-import { ToastService } from '../../shared/ui/toast';
+import { ApiService } from '@core/api';
+import { errorMessage } from '@core/utils';
+import { errorOf, Field } from '@shared/ui/field';
+import { ToastService } from '@shared/ui/toast';
 
 /** Formulario de cambio de contraseña, reutilizado en el perfil y en la pantalla obligatoria. */
 @Component({

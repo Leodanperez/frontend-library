@@ -2,8 +2,8 @@ import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, min, required, validate } from '@angular/forms/signals';
-import { ApiService, cleanParams } from '../../core/api';
-import { Lookups } from '../../core/lookups';
+import { ApiService, cleanParams } from '@core/api';
+import { Lookups } from '@core/lookups';
 import {
   ActiveLoan,
   LOAN_STATUS_LABELS,
@@ -12,21 +12,21 @@ import {
   LoanSummary,
   Option,
   Paginated,
-} from '../../core/models';
-import { dateInDays, debounced, emptyToNull, endOfDay, errorMessage } from '../../core/utils';
-import { LabelPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { BookCover } from '../../shared/ui/book-cover';
-import { Combobox } from '../../shared/ui/combobox';
-import { ConfirmService } from '../../shared/ui/confirm';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Modal } from '../../shared/ui/modal';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
-import { Tooltip } from '../../shared/ui/tooltip';
+} from '@core/models';
+import { dateInDays, debounced, emptyToNull, endOfDay, errorMessage } from '@core/utils';
+import { LabelPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { BookCover } from '@shared/ui/book-cover';
+import { Combobox } from '@shared/ui/combobox';
+import { ConfirmService } from '@shared/ui/confirm';
+import { Field, errorOf } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
+import { Tooltip } from '@shared/ui/tooltip';
 
 type Tab = 'requests' | 'active' | 'all';
 type ActionKind = 'return' | 'renew' | 'damaged' | 'lost';
@@ -379,9 +379,9 @@ export class StaffLoansPage {
   protected readonly requests = httpResource<LoanRequestSummary>(() =>
     this.tab() === 'requests'
       ? {
-          url: this.api.url('loans/requests'),
-          params: cleanParams({ status: this.status(), q: this.debouncedSearch(), page: this.page(), perPage: this.perPage }),
-        }
+        url: this.api.url('loans/requests'),
+        params: cleanParams({ status: this.status(), q: this.debouncedSearch(), page: this.page(), perPage: this.perPage }),
+      }
       : undefined,
   );
   protected readonly active = httpResource<Paginated<ActiveLoan>>(() =>
@@ -392,9 +392,9 @@ export class StaffLoansPage {
   protected readonly all = httpResource<Paginated<LoanSummary>>(() =>
     this.tab() === 'all'
       ? {
-          url: this.api.url('loans'),
-          params: cleanParams({ status: this.status(), q: this.debouncedSearch(), page: this.page(), perPage: this.perPage }),
-        }
+        url: this.api.url('loans'),
+        params: cleanParams({ status: this.status(), q: this.debouncedSearch(), page: this.page(), perPage: this.perPage }),
+      }
       : undefined,
   );
 

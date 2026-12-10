@@ -2,8 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AuthStore } from '../../core/auth.store';
-import { User } from '../../core/models';
+import { AuthStore } from '@core/auth.store';
+import { User } from '@core/models';
 import { BooksPage } from './books-page';
 
 const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 5));

@@ -1,4 +1,4 @@
-import { Option, Role } from '../../core/models';
+import { Option, Role } from '@core/models';
 
 /** Fila genérica de un listado; cada pantalla la acota con su tipo concreto al definir la config. */
 export interface CrudRow {

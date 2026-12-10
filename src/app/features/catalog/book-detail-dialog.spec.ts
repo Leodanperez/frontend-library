@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BookDetail, CopyInfo } from '../../core/models';
+import { BookDetail, CopyInfo } from '@core/models';
 import { BookDetailDialog } from './book-detail-dialog';
 
 const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 5));

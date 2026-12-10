@@ -2,11 +2,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormField, FormRoot, email, form, required } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AuthStore } from '@core/auth.store';
 import { LucideEye, LucideEyeOff, LucideLoaderCircle, LucideLock, LucideLogIn, LucideMail, LucideShieldCheck } from '@lucide/angular';
-import { AuthStore } from '../../core/auth.store';
-import { Field, errorOf } from '../../shared/ui/field';
-import { Icon } from '../../shared/ui/icon';
-import { Tooltip } from '../../shared/ui/tooltip';
+import { errorOf, Field } from '@shared/ui/field';
+import { Icon } from '@shared/ui/icon';
+import { Tooltip } from '@shared/ui/tooltip';
 
 @Component({
   selector: 'app-login',

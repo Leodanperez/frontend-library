@@ -1,15 +1,15 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiService, cleanParams } from '../../core/api';
-import { CatalogBook, Paginated } from '../../core/models';
-import { debounced, errorMessage } from '../../core/utils';
-import { Badge } from '../../shared/ui/badge';
-import { BookCover } from '../../shared/ui/book-cover';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
+import { ApiService, cleanParams } from '@core/api';
+import { CatalogBook, Paginated } from '@core/models';
+import { debounced, errorMessage } from '@core/utils';
+import { Badge } from '@shared/ui/badge';
+import { BookCover } from '@shared/ui/book-cover';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
 import { BookDetailDialog } from './book-detail-dialog';
 
 @Component({

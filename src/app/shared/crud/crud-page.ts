@@ -1,21 +1,21 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
-import { ApiService, cleanParams } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Lookups } from '../../core/lookups';
-import { Option, Paginated } from '../../core/models';
-import { debounced, errorMessage } from '../../core/utils';
-import { Badge } from '../ui/badge';
-import { ConfirmService } from '../ui/confirm';
-import { Icon } from '../ui/icon';
-import { Modal } from '../ui/modal';
-import { PageHeader } from '../ui/page-header';
-import { Pagination } from '../ui/pagination';
-import { State } from '../ui/state';
-import { ToastService } from '../ui/toast';
+import { ApiService, cleanParams } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Lookups } from '@core/lookups';
+import { Option, Paginated } from '@core/models';
+import { debounced, errorMessage } from '@core/utils';
+import { Badge } from '@shared/ui/badge';
+import { ConfirmService } from '@shared/ui/confirm';
+import { Icon } from '@shared/ui/icon';
+import { Modal } from '@shared/ui/modal';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
-import { Tooltip } from '../ui/tooltip';
+import { Tooltip } from '@shared/ui/tooltip';
 
 /**
  * Pantalla de mantenimiento genérica: búsqueda, filtros, paginación, alta/edición en diálogo,

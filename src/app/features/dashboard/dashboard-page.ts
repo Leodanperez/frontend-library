@@ -6,15 +6,15 @@ import { ChartConfiguration } from 'chart.js';
 import { ApexOptions } from 'apexcharts';
 import { ChartComponent } from 'ng-apexcharts';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
-import { ApiService } from '../../core/api';
-import { AuthStore } from '../../core/auth.store';
-import { Theme } from '../../core/theme';
-import { COPY_STATUS_LABELS, Dashboard, FINE_STATUS_LABELS, FINE_TYPE_LABELS, FineBreakdown, FineStatus, FineType, OverdueLoan, Paginated, PeriodCount, TopBook } from '../../core/models';
-import { dateInDays, errorMessage } from '../../core/utils';
-import { MoneyPipe } from '../../shared/pipes';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { State } from '../../shared/ui/state';
+import { ApiService } from '@core/api';
+import { AuthStore } from '@core/auth.store';
+import { Theme } from '@core/theme';
+import { COPY_STATUS_LABELS, Dashboard, FINE_STATUS_LABELS, FINE_TYPE_LABELS, FineBreakdown, FineStatus, FineType, OverdueLoan, Paginated, PeriodCount, TopBook } from '@core/models';
+import { dateInDays, errorMessage } from '@core/utils';
+import { MoneyPipe } from '@shared/pipes';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { State } from '@shared/ui/state';
 
 interface Kpi {
   label: string;

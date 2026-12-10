@@ -2,17 +2,17 @@ import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ApiService, cleanParams } from '../../core/api';
-import { Paginated, RESERVATION_STATUS_LABELS, Reservation, ReservationStatus } from '../../core/models';
-import { errorMessage } from '../../core/utils';
-import { LabelPipe } from '../../shared/pipes';
-import { Badge, statusTone } from '../../shared/ui/badge';
-import { ConfirmService } from '../../shared/ui/confirm';
-import { Icon } from '../../shared/ui/icon';
-import { PageHeader } from '../../shared/ui/page-header';
-import { Pagination } from '../../shared/ui/pagination';
-import { State } from '../../shared/ui/state';
-import { ToastService } from '../../shared/ui/toast';
+import { ApiService, cleanParams } from '@core/api';
+import { Paginated, RESERVATION_STATUS_LABELS, Reservation, ReservationStatus } from '@core/models';
+import { errorMessage } from '@core/utils';
+import { LabelPipe } from '@shared/pipes';
+import { Badge, statusTone } from '@shared/ui/badge';
+import { ConfirmService } from '@shared/ui/confirm';
+import { Icon } from '@shared/ui/icon';
+import { PageHeader } from '@shared/ui/page-header';
+import { Pagination } from '@shared/ui/pagination';
+import { State } from '@shared/ui/state';
+import { ToastService } from '@shared/ui/toast';
 
 @Component({
   selector: 'app-my-reservations-page',

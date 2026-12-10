@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthStore } from '../../core/auth.store';
-import { Icon } from '../../shared/ui/icon';
 import { ChangePasswordForm } from './change-password-form';
+import { Icon } from '@shared/ui/icon';
+import { AuthStore } from '@core/auth.store';
 
 /** Pantalla obligatoria tras crear la cuenta o resetear la contraseña. */
 @Component({
