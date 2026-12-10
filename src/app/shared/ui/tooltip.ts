@@ -1,6 +1,21 @@
-import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { ConnectedPosition, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Component, DestroyRef, Directive, effect, ElementRef, inject, input } from '@angular/core';
+
+export type TooltipPosition = 'right' | 'left' | 'top' | 'bottom';
+
+const RIGHT: ConnectedPosition = { originX: 'end', originY: 'center', overlayX: 'start', overlayY: 'center', offsetX: 10 };
+const LEFT: ConnectedPosition = { originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center', offsetX: -10 };
+const TOP: ConnectedPosition = { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom', offsetY: -8 };
+const BOTTOM: ConnectedPosition = { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top', offsetY: 8 };
+
+/** Posición preferida primero; las demás son alternativas si no cabe en pantalla. */
+const POSITIONS: Record<TooltipPosition, ConnectedPosition[]> = {
+  right: [RIGHT, LEFT],
+  left: [LEFT, RIGHT],
+  top: [TOP, BOTTOM],
+  bottom: [BOTTOM, TOP],
+};
 
 @Component({
   imports: [],
@@ -29,6 +44,7 @@ export class TooltipPanel {
 export class Tooltip {
   readonly appTooltip = input.required<string>();
   readonly appTooltipEnabled = input(true);
+  readonly appTooltipPosition = input<TooltipPosition>('right');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly overlay = inject(Overlay);
@@ -49,16 +65,7 @@ export class Tooltip {
       const positionStrategy = this.overlay
         .position()
         .flexibleConnectedTo(this.host)
-        .withPositions([
-          { originX: 'end', originY: 'center', overlayX: 'start', overlayY: 'center', offsetX: 10 },
-          {
-            originX: 'start',
-            originY: 'center',
-            overlayX: 'end',
-            overlayY: 'center',
-            offsetX: -10,
-          },
-        ]);
+        .withPositions(POSITIONS[this.appTooltipPosition()]);
       this.ref = this.overlay.create({
         positionStrategy,
         scrollStrategy: this.overlay.scrollStrategies.close(),

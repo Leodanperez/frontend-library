@@ -1,4 +1,3 @@
-import { httpResource } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -17,8 +16,8 @@ import { filter } from 'rxjs';
 import { AuthStore } from '../core/auth.store';
 import { BreadcrumbService } from '../core/breadcrumbs';
 import { CommandPaletteService } from '../core/command-palette';
-import { API_URL } from '../core/config';
 import { ROLE_LABELS } from '../core/models';
+import { NotificationStream } from '../core/notification-stream';
 import { navFor } from '../core/nav';
 import { SidebarService } from '../core/sidebar';
 import { Theme } from '../core/theme';
@@ -73,7 +72,7 @@ import { Tooltip } from '../shared/ui/tooltip';
               <span class="block truncate text-xs text-on-surface-variant">{{ roleLabel() }}</span>
             </span>
           </a>
-          <button
+          <button [appTooltip]="desktop() ? 'Colapsar menú lateral' : 'Cerrar menú'" appTooltipPosition="top"
             type="button"
             [attr.aria-label]="desktop() ? 'Colapsar menú lateral' : 'Cerrar menú'"
             (click)="sidebar.toggle()"
@@ -176,7 +175,7 @@ import { Tooltip } from '../shared/ui/tooltip';
         <header
           class="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-outline-variant bg-surface-container/80 px-4 backdrop-blur-md md:px-6"
         >
-          <button
+          <button appTooltip="Abrir menú" appTooltipPosition="top"
             type="button"
             class="btn-icon lg:hidden"
             aria-label="Abrir menú"
@@ -203,7 +202,7 @@ import { Tooltip } from '../shared/ui/tooltip';
           </button>
 
           <div class="ml-auto flex items-center gap-1.5">
-            <button type="button" aria-label="Buscar" (click)="palette.open()" class="btn-icon size-10 rounded-xl md:hidden">
+            <button appTooltip="Buscar" appTooltipPosition="top" type="button" aria-label="Buscar" (click)="palette.open()" class="btn-icon size-10 rounded-xl md:hidden">
               <app-icon [name]="icons.search" [size]="20" />
             </button>
 
@@ -223,6 +222,8 @@ import { Tooltip } from '../shared/ui/tooltip';
             <!-- Tema claro / oscuro -->
             <button
               type="button"
+              [appTooltip]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+              appTooltipPosition="bottom"
               (click)="theme.set(theme.isDark() ? 'light' : 'dark')"
               [attr.aria-label]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
               class="btn-icon relative size-10 overflow-hidden rounded-xl"
@@ -327,7 +328,7 @@ export class Shell {
   protected readonly breadcrumbs = inject(BreadcrumbService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
-  private readonly api = inject(API_URL);
+  private readonly stream = inject(NotificationStream);
 
   protected readonly year = new Date().getFullYear();
   protected readonly profileOpen = signal(false);
@@ -351,10 +352,8 @@ export class Shell {
   /** Tooltips solo con el menú colapsado en escritorio. */
   protected readonly tipsOn = computed(() => this.sidebar.collapsed() && this.desktop());
 
-  private readonly unreadResource = httpResource<{ unread: number }>(() => ({
-    url: `${this.api}/notifications/my/unread-count`,
-  }));
-  protected readonly unread = computed(() => this.unreadResource.value()?.unread ?? 0);
+  /** Notificaciones sin leer, actualizadas en tiempo real. */
+  protected readonly unread = this.stream.unread;
   protected readonly bellLabel = computed(() =>
     this.unread() > 0 ? `Notificaciones, ${this.unread()} sin leer` : 'Notificaciones',
   );
@@ -368,19 +367,17 @@ export class Shell {
     this.mq?.addEventListener('change', onChange);
     destroyRef.onDestroy(() => this.mq?.removeEventListener('change', onChange));
 
-    // Refresca el contador al navegar y cada minuto.
+    // Notificaciones en tiempo real mientras el usuario esté dentro de la aplicación.
+    this.stream.connect();
+    destroyRef.onDestroy(() => this.stream.disconnect());
+
     const sub = this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       this.sidebar.closeMobile();
       this.profileOpen.set(false);
-      this.unreadResource.reload();
       // Lleva el foco al contenido para lectores de pantalla.
       this.mainEl().nativeElement.focus({ preventScroll: true });
     });
-    const timer = setInterval(() => this.unreadResource.reload(), 60_000);
-    destroyRef.onDestroy(() => {
-      sub.unsubscribe();
-      clearInterval(timer);
-    });
+    destroyRef.onDestroy(() => sub.unsubscribe());
   }
 
   protected closeAll(): void {

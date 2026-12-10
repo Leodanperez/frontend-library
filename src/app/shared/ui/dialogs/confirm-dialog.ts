@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { Icon } from '../icon';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { LucideCircle, LucideInfo, LucideTriangle, LucideX } from '@lucide/angular';
+import { Tooltip } from '../tooltip';
 
 export type DialogTone = 'primary' | 'danger' | 'warning';
 
@@ -14,7 +15,7 @@ export interface ConfirmDialogData {
 }
 
 @Component({
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   selector: 'app-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block w-[28rem] max-w-full' },
@@ -32,7 +33,7 @@ export interface ConfirmDialogData {
         <h2 id="confirm-title" class="text-lg font-semibold text-on-surface">{{ data.title }}</h2>
         <p id="confirm-message" class="mt-1 text-sm text-on-surface-variant">{{ data.message }}</p>
       </div>
-      <button
+      <button appTooltip="Cerrar" appTooltipPosition="top"
         type="button"
         class="btn-icon -mt-1 -mr-2"
         aria-label="Cerrar"

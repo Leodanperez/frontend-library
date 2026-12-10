@@ -18,6 +18,7 @@ import { PageHeader } from '../../shared/ui/page-header';
 import { Pagination } from '../../shared/ui/pagination';
 import { State } from '../../shared/ui/state';
 import { ToastService } from '../../shared/ui/toast';
+import { Tooltip } from '../../shared/ui/tooltip';
 
 const ISBN = /^(?:97[89]\d{10}|\d{9}[\dX])$/;
 
@@ -49,7 +50,7 @@ const emptyModel = (): BookModel => ({
 
 @Component({
   selector: 'app-books-page',
-  imports: [RouterLink, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State],
+  imports: [RouterLink, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, Tooltip],
   template: `
     <app-page-header title="Libros" subtitle="Títulos del catálogo con su autor, editorial y categoría.">
       <button type="button" class="btn btn-primary" (click)="openForm(null)"><app-icon name="plus" /> Nuevo libro</button>
@@ -126,12 +127,12 @@ const emptyModel = (): BookModel => ({
                       <a class="btn btn-ghost btn-icon" routerLink="/book-copies" [queryParams]="{ bookId: b.id }" [attr.aria-label]="'Ver ejemplares de ' + b.title">
                         <app-icon name="layers" />
                       </a>
-                      <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ' + b.title" (click)="openForm(b)"><app-icon name="edit" /></button>
-                      <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="(b.active ? 'Desactivar ' : 'Activar ') + b.title" (click)="toggle(b)">
+                      <button [appTooltip]="'Editar ' + b.title" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ' + b.title" (click)="openForm(b)"><app-icon name="edit" /></button>
+                      <button [appTooltip]="(b.active ? 'Desactivar ' : 'Activar ') + b.title" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="(b.active ? 'Desactivar ' : 'Activar ') + b.title" (click)="toggle(b)">
                         <app-icon [name]="b.active ? 'ban' : 'check'" />
                       </button>
                       @if (auth.isAdmin()) {
-                        <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ' + b.title" (click)="remove(b)">
+                        <button [appTooltip]="'Eliminar ' + b.title" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ' + b.title" (click)="remove(b)">
                           <app-icon name="trash" />
                         </button>
                       }
@@ -175,7 +176,7 @@ const emptyModel = (): BookModel => ({
                 @for (a of coAuthors(); track a.id) {
                   <li class="inline-flex items-center gap-1 rounded-full bg-primary-fixed py-1 pl-3 pr-1 text-sm text-primary-ink">
                     {{ a.label }}
-                    <button type="button" class="btn btn-ghost btn-icon p-1" [attr.aria-label]="'Quitar a ' + a.label" (click)="removeCoAuthor(a)">
+                    <button [appTooltip]="'Quitar a ' + a.label" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon p-1" [attr.aria-label]="'Quitar a ' + a.label" (click)="removeCoAuthor(a)">
                       <app-icon name="x" class="size-4" />
                     </button>
                   </li>

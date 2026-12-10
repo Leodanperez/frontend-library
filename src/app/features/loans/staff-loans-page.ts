@@ -26,6 +26,7 @@ import { PageHeader } from '../../shared/ui/page-header';
 import { Pagination } from '../../shared/ui/pagination';
 import { State } from '../../shared/ui/state';
 import { ToastService } from '../../shared/ui/toast';
+import { Tooltip } from '../../shared/ui/tooltip';
 
 type Tab = 'requests' | 'active' | 'all';
 type ActionKind = 'return' | 'renew' | 'damaged' | 'lost';
@@ -44,7 +45,7 @@ const ACTION_TITLES: Record<ActionKind, string> = {
 
 @Component({
   selector: 'app-staff-loans-page',
-  imports: [DatePipe, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, LabelPipe],
+  imports: [DatePipe, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, LabelPipe, Tooltip],
   template: `
     <app-page-header title="Préstamos" subtitle="Aprueba solicitudes, registra devoluciones y consulta el historial.">
       <button type="button" class="btn btn-primary" (click)="openNewLoan()"><app-icon name="plus" /> Nuevo préstamo</button>
@@ -222,10 +223,10 @@ const ACTION_TITLES: Record<ActionKind, string> = {
                           <td><app-badge [tone]="tone(l.status)">{{ l.status | label: statusLabels }}</app-badge></td>
                           <td>
                             <div class="flex justify-end gap-1">
-                              <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Registrar devolución de ' + l.bookTitle" (click)="openAction('return', l)"><app-icon name="check" /></button>
-                              <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Renovar ' + l.bookTitle" (click)="openAction('renew', l)"><app-icon name="refresh" /></button>
-                              <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Devolver con daño ' + l.bookTitle" (click)="openAction('damaged', l)"><app-icon name="warning" /></button>
-                              <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Reportar pérdida de ' + l.bookTitle" (click)="openAction('lost', l)"><app-icon name="ban" /></button>
+                              <button [appTooltip]="'Registrar devolución de ' + l.bookTitle" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Registrar devolución de ' + l.bookTitle" (click)="openAction('return', l)"><app-icon name="check" /></button>
+                              <button [appTooltip]="'Renovar ' + l.bookTitle" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Renovar ' + l.bookTitle" (click)="openAction('renew', l)"><app-icon name="refresh" /></button>
+                              <button [appTooltip]="'Devolver con daño ' + l.bookTitle" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Devolver con daño ' + l.bookTitle" (click)="openAction('damaged', l)"><app-icon name="warning" /></button>
+                              <button [appTooltip]="'Reportar pérdida de ' + l.bookTitle" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Reportar pérdida de ' + l.bookTitle" (click)="openAction('lost', l)"><app-icon name="ban" /></button>
                             </div>
                           </td>
                         </tr>

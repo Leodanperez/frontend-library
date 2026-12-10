@@ -31,7 +31,7 @@ import { ToastService } from '../../shared/ui/toast';
           <article class="card flex flex-col p-5" [attr.aria-labelledby]="'policy-' + p.id">
             <div class="flex items-start justify-between gap-2">
               <h2 class="text-lg font-semibold text-on-surface" [id]="'policy-' + p.id">{{ p.role | label: roleLabels }}</h2>
-              @if (auth.isAdmin()) {
+              @if (auth.isStaff()) {
                 <button type="button" class="btn btn-secondary btn-sm" [attr.aria-label]="'Editar política de ' + (p.role | label: roleLabels)" (click)="openForm(p)">
                   <app-icon name="edit" class="size-4" /> Editar
                 </button>

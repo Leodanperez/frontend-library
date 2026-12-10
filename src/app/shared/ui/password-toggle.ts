@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { Icon } from './icon';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
+import { Tooltip } from './tooltip';
 
 @Component({
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   selector: 'app-password-toggle',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'absolute inset-y-0 right-1 flex items-center' },
-  template: `<button
+  template: `<button [appTooltip]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'" appTooltipPosition="top"
     type="button"
     class="btn-icon h-8 w-8"
     (click)="toggle()"

@@ -389,6 +389,12 @@ export interface AppNotification {
   createdAt: string;
 }
 
+/** Evento en tiempo real: la notificación nueva y el total de no leídas del usuario. */
+export interface NotificationEvent {
+  notification: AppNotification;
+  unread: number;
+}
+
 export interface AuditLog {
   id: number;
   actorId: number | null;
@@ -448,6 +454,12 @@ export interface Inventory {
   byLocation: Record<string, number>;
 }
 
+export interface FineBreakdown {
+  type: FineType;
+  status: FineStatus;
+  count: number;
+  amount: number;
+}
 export interface FineTotals {
   status: FineStatus;
   count: number;

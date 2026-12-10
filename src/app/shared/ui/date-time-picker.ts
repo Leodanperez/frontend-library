@@ -10,11 +10,12 @@ import {
 import { Icon } from './icon';
 import { FormValueControl } from '@angular/forms/signals';
 import { LucideCalendarClock, LucideCalendarDays, LucideClock, LucideX } from '@lucide/angular';
+import { Tooltip } from './tooltip';
 
 export type DateTimePickerType = 'date' | 'time' | 'datetime-local';
 
 @Component({
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   selector: 'app-date-time-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -64,7 +65,7 @@ export type DateTimePickerType = 'date' | 'time' | 'datetime-local';
 
       <!-- Limpiar -->
       @if (clearable() && value() && !disabled() && !readonly()) {
-        <button
+        <button appTooltip="Limpiar fecha u hora" appTooltipPosition="top"
           type="button"
           class="absolute inset-y-0 right-11
              flex items-center text-outline

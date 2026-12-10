@@ -6,10 +6,11 @@ import { LucideEye, LucideEyeOff, LucideLoaderCircle, LucideLock, LucideLogIn, L
 import { AuthStore } from '../../core/auth.store';
 import { Field, errorOf } from '../../shared/ui/field';
 import { Icon } from '../../shared/ui/icon';
+import { Tooltip } from '../../shared/ui/tooltip';
 
 @Component({
   selector: 'app-login',
-  imports: [FormRoot, FormField, Field, Icon],
+  imports: [FormRoot, FormField, Field, Icon, Tooltip],
   template: `
     <main class="relative flex min-h-dvh items-center justify-center overflow-hidden bg-surface px-4 py-8">
       <!-- Decoración -->
@@ -64,7 +65,7 @@ import { Icon } from '../../shared/ui/icon';
                 [attr.aria-describedby]="errorOf(loginForm.password) ? 'password-error' : null"
               />
               <span class="absolute inset-y-0 right-1 flex items-center">
-                <button
+                <button [appTooltip]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'" appTooltipPosition="top"
                   type="button"
                   class="btn-icon size-8"
                   aria-controls="password"

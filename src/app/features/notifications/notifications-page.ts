@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ApiService, cleanParams } from '../../core/api';
 import { AppNotification, NotificationType, Paginated } from '../../core/models';
+import { NotificationStream } from '../../core/notification-stream';
 import { errorMessage } from '../../core/utils';
 import { Icon } from '../../shared/ui/icon';
 import { PageHeader } from '../../shared/ui/page-header';
@@ -92,6 +93,7 @@ const ICONS: Record<NotificationType, string> = {
 export class NotificationsPage {
   private readonly api = inject(ApiService);
   private readonly toast = inject(ToastService);
+  private readonly stream = inject(NotificationStream);
 
   protected readonly icons = ICONS;
   protected readonly perPage = 10;
@@ -102,12 +104,24 @@ export class NotificationsPage {
     url: this.api.url('notifications/my'),
     params: cleanParams({ unreadOnly: this.unreadOnly(), page: this.page(), perPage: this.perPage }),
   }));
-  private readonly unread = httpResource<{ unread: number }>(() => ({ url: this.api.url('notifications/my/unread-count') }));
 
   protected readonly data = computed(() => this.list.value());
   protected readonly rows = computed(() => this.data()?.data ?? []);
-  protected readonly unreadCount = computed(() => this.unread.value()?.unread ?? 0);
+  /** Contador en tiempo real (el servidor lo actualiza al llegar una notificación o al leerla desde otra pestaña). */
+  protected readonly unreadCount = this.stream.unread;
   protected readonly errorText = computed(() => (this.list.error() ? errorMessage(this.list.error()) : ''));
+
+  private seenArrivals = this.stream.arrivals();
+
+  constructor() {
+    // Cuando llega una notificación nueva la lista se actualiza sola, sin recargar la página.
+    effect(() => {
+      const arrivals = this.stream.arrivals();
+      if (arrivals === this.seenArrivals) return;
+      this.seenArrivals = arrivals;
+      untracked(() => this.list.reload());
+    });
+  }
 
   protected onUnreadOnly(event: Event): void {
     this.unreadOnly.set((event.target as HTMLInputElement).checked);
@@ -135,6 +149,6 @@ export class NotificationsPage {
 
   private refresh(): void {
     this.list.reload();
-    this.unread.reload();
+    void this.stream.refreshUnread();
   }
 }

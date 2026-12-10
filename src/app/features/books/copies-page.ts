@@ -27,6 +27,7 @@ import { PageHeader } from '../../shared/ui/page-header';
 import { Pagination } from '../../shared/ui/pagination';
 import { State } from '../../shared/ui/state';
 import { ToastService } from '../../shared/ui/toast';
+import { Tooltip } from '../../shared/ui/tooltip';
 
 interface CopyModel {
   book: Option | null;
@@ -50,7 +51,7 @@ const emptyModel = (): CopyModel => ({
 
 @Component({
   selector: 'app-copies-page',
-  imports: [FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, MoneyPipe],
+  imports: [FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, MoneyPipe, Tooltip],
   template: `
     <app-page-header title="Ejemplares" subtitle="Copias físicas de cada libro, con su código, estado y ubicación.">
       <button type="button" class="btn btn-primary" (click)="openForm(null)"><app-icon name="plus" /> Nuevo ejemplar</button>
@@ -127,18 +128,18 @@ const emptyModel = (): CopyModel => ({
                   <td>{{ c.price | money }}</td>
                   <td>
                     <div class="flex justify-end gap-1">
-                      <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ejemplar ' + c.code" (click)="openForm(c)"><app-icon name="edit" /></button>
+                      <button [appTooltip]="'Editar ejemplar ' + c.code" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ejemplar ' + c.code" (click)="openForm(c)"><app-icon name="edit" /></button>
                       @if (c.status === 'DAMAGED' || c.status === 'LOST') {
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Restaurar ejemplar ' + c.code" (click)="restore(c)"><app-icon name="refresh" /></button>
+                        <button [appTooltip]="'Restaurar ejemplar ' + c.code" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Restaurar ejemplar ' + c.code" (click)="restore(c)"><app-icon name="refresh" /></button>
                       }
                       @if (c.status === 'AVAILABLE' || c.status === 'RESERVED') {
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Marcar ' + c.code + ' como dañado'" (click)="markDamaged(c)"><app-icon name="warning" /></button>
+                        <button [appTooltip]="'Marcar ' + c.code + ' como dañado'" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Marcar ' + c.code + ' como dañado'" (click)="markDamaged(c)"><app-icon name="warning" /></button>
                       }
                       @if (c.status !== 'LOST' && c.status !== 'LOANED') {
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Marcar ' + c.code + ' como perdido'" (click)="markLost(c)"><app-icon name="ban" /></button>
+                        <button [appTooltip]="'Marcar ' + c.code + ' como perdido'" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Marcar ' + c.code + ' como perdido'" (click)="markLost(c)"><app-icon name="ban" /></button>
                       }
                       @if (auth.isAdmin()) {
-                        <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ejemplar ' + c.code" (click)="remove(c)"><app-icon name="trash" /></button>
+                        <button [appTooltip]="'Eliminar ejemplar ' + c.code" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar ejemplar ' + c.code" (click)="remove(c)"><app-icon name="trash" /></button>
                       }
                     </div>
                   </td>

@@ -1,6 +1,7 @@
 import { Component, ElementRef, Service, effect, inject, signal, viewChild } from '@angular/core';
 import { LucideCircleAlert, LucideCircleCheck, LucideIconInput, LucideInfo } from '@lucide/angular';
 import { Icon } from './icon';
+import { Tooltip } from './tooltip';
 
 const TOAST_STYLES: Record<ToastKind, { icon: LucideIconInput; accent: string; iconBox: string; bar: string }> = {
   success: { icon: LucideCircleCheck, accent: 'border-l-status-active', iconBox: 'bg-status-active/15 text-status-active', bar: 'bg-status-active' },
@@ -48,7 +49,7 @@ export class ToastService {
 /** Región `aria-live` con los avisos; se declara una sola vez en la raíz. */
 @Component({
   selector: 'app-toast-host',
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   template: `
     <div
       #region
@@ -70,7 +71,7 @@ export class ToastService {
             </span>
             <p class="min-w-0 flex-1 pt-1.5 text-sm font-medium wrap-break-word text-on-surface">{{ t.message }}</p>
           </div>
-          <button type="button" class="btn-icon absolute right-2 top-2 size-8" aria-label="Cerrar aviso" (click)="service.dismiss(t.id)">
+          <button appTooltip="Cerrar aviso" appTooltipPosition="top" type="button" class="btn-icon absolute right-2 top-2 size-8" aria-label="Cerrar aviso" (click)="service.dismiss(t.id)">
             <app-icon name="x" [size]="16" />
           </button>
           <div class="absolute inset-x-0 bottom-0 h-1 bg-surface-container-high" aria-hidden="true">

@@ -24,6 +24,7 @@ import { PageHeader } from '../../shared/ui/page-header';
 import { Pagination } from '../../shared/ui/pagination';
 import { State } from '../../shared/ui/state';
 import { ToastService } from '../../shared/ui/toast';
+import { Tooltip } from '../../shared/ui/tooltip';
 
 const PHONE = /^[+]?[0-9\s\-().]{7,20}$/;
 
@@ -63,7 +64,7 @@ const emptyModel = (): UserModel => ({
 
 @Component({
   selector: 'app-users-page',
-  imports: [FormRoot, FormField, Field, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe],
+  imports: [FormRoot, FormField, Field, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, Tooltip],
   template: `
     <app-page-header title="Usuarios" subtitle="Estudiantes, docentes, personal administrativo y equipo de biblioteca.">
       @if (auth.isAdmin()) {
@@ -152,13 +153,13 @@ const emptyModel = (): UserModel => ({
                   @if (auth.isAdmin()) {
                     <td>
                       <div class="flex justify-end gap-1">
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar a ' + u.firstName + ' ' + u.lastName" (click)="openForm(u)"><app-icon name="edit" /></button>
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Restablecer contraseña de ' + u.firstName + ' ' + u.lastName" (click)="openReset(u)"><app-icon name="key" /></button>
+                        <button [appTooltip]="'Editar a ' + u.firstName + ' ' + u.lastName" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar a ' + u.firstName + ' ' + u.lastName" (click)="openForm(u)"><app-icon name="edit" /></button>
+                        <button [appTooltip]="'Restablecer contraseña de ' + u.firstName + ' ' + u.lastName" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Restablecer contraseña de ' + u.firstName + ' ' + u.lastName" (click)="openReset(u)"><app-icon name="key" /></button>
                         @if (u.id !== auth.user()?.id) {
-                          <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="(u.active ? 'Desactivar a ' : 'Activar a ') + u.firstName + ' ' + u.lastName" (click)="toggle(u)">
+                          <button [appTooltip]="(u.active ? 'Desactivar a ' : 'Activar a ') + u.firstName + ' ' + u.lastName" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="(u.active ? 'Desactivar a ' : 'Activar a ') + u.firstName + ' ' + u.lastName" (click)="toggle(u)">
                             <app-icon [name]="u.active ? 'ban' : 'check'" />
                           </button>
-                          <button type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar a ' + u.firstName + ' ' + u.lastName" (click)="remove(u)"><app-icon name="trash" /></button>
+                          <button [appTooltip]="'Eliminar a ' + u.firstName + ' ' + u.lastName" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container" [attr.aria-label]="'Eliminar a ' + u.firstName + ' ' + u.lastName" (click)="remove(u)"><app-icon name="trash" /></button>
                         }
                       </div>
                     </td>

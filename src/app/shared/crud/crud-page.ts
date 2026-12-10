@@ -15,6 +15,7 @@ import { Pagination } from '../ui/pagination';
 import { State } from '../ui/state';
 import { ToastService } from '../ui/toast';
 import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
+import { Tooltip } from '../ui/tooltip';
 
 /**
  * Pantalla de mantenimiento genérica: búsqueda, filtros, paginación, alta/edición en diálogo,
@@ -22,7 +23,7 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
  */
 @Component({
   selector: 'app-crud-page',
-  imports: [ReactiveFormsModule, PageHeader, Modal, Pagination, Badge, Icon, State],
+  imports: [ReactiveFormsModule, PageHeader, Modal, Pagination, Badge, Icon, State, Tooltip],
   template: `
     <app-page-header [title]="cfg().title" [subtitle]="cfg().subtitle">
       @if (canWrite()) {
@@ -108,11 +109,11 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
                   <td>
                     <div class="flex justify-end gap-1">
                       @if (canWrite()) {
-                        <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ' + cfg().nameOf(row)" (click)="openForm(row)">
+                        <button [appTooltip]="'Editar ' + cfg().nameOf(row)" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Editar ' + cfg().nameOf(row)" (click)="openForm(row)">
                           <app-icon name="edit" />
                         </button>
                         @if (cfg().toggleable) {
-                          <button
+                          <button [appTooltip]="(row.active ? 'Desactivar ' : 'Activar ') + cfg().nameOf(row)" appTooltipPosition="top"
                             type="button"
                             class="btn btn-ghost btn-icon"
                             [attr.aria-label]="(row.active ? 'Desactivar ' : 'Activar ') + cfg().nameOf(row)"
@@ -123,7 +124,7 @@ import { CrudConfig, CrudField, CrudRow, RawValues } from './crud.types';
                         }
                       }
                       @if (canDelete()) {
-                        <button
+                        <button [appTooltip]="'Eliminar ' + cfg().nameOf(row)" appTooltipPosition="top"
                           type="button"
                           class="btn btn-ghost btn-icon text-status-danger hover:bg-error-container"
                           [attr.aria-label]="'Eliminar ' + cfg().nameOf(row)"

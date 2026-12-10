@@ -11,13 +11,14 @@ import {
   LucideCheckCheck,
 } from '@lucide/angular';
 import { Icon } from './icon';
+import { Tooltip } from './tooltip';
 
 export interface SelectOption {
   [key: string]: any;
 }
 
 @Component({
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   selector: 'app-select',
   template: `
     <div class="w-full">
@@ -212,7 +213,7 @@ export interface SelectOption {
                 {{ getLabel(option) }}
               </span>
 
-              <button
+              <button [appTooltip]="'Quitar ' + getLabel(option)" appTooltipPosition="top"
                 type="button"
                 class="grid size-5 shrink-0 place-items-center rounded-full
                    transition-colors hover:bg-primary/15

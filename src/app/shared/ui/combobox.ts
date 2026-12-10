@@ -2,6 +2,7 @@ import { Component, ElementRef, computed, input, model, output, signal, viewChil
 import type { FormValueControl } from '@angular/forms/signals';
 import { Option } from '../../core/models';
 import { Icon } from './icon';
+import { Tooltip } from './tooltip';
 
 let nextId = 0;
 
@@ -11,7 +12,7 @@ let nextId = 0;
  */
 @Component({
   selector: 'app-combobox',
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   host: { class: 'relative block' },
   template: `
     <input
@@ -36,7 +37,7 @@ let nextId = 0;
       (blur)="onBlur()"
     />
     @if (value() && !disabled()) {
-      <button
+      <button appTooltip="Quitar selección" appTooltipPosition="top"
         type="button"
         class="btn btn-ghost btn-icon absolute right-8 top-1/2 -translate-y-1/2 p-1"
         aria-label="Quitar selección"

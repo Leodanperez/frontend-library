@@ -23,8 +23,8 @@ npm run build      # compilación de producción en dist/
 
 | Rol | Entra a |
 |-----|---------|
-| `ADMIN` | Todo, incluida la auditoría y el mantenimiento de usuarios, facultades, carreras y políticas |
-| `LIBRARIAN` | Panel, préstamos, reservas, multas, catálogo, ejemplares, reportes. Usuarios, facultades, carreras y políticas en solo lectura |
+| `ADMIN` | Todo, incluida la auditoría y el mantenimiento de usuarios, facultades y carreras |
+| `LIBRARIAN` | Panel, préstamos, reservas, multas, catálogo, ejemplares, reportes. Usuarios, facultades y carreras en solo lectura; edita las políticas de préstamo |
 | `STUDENT`, `TEACHER`, `STAFF` | Inicio, catálogo, mis préstamos, mis reservas, mis multas |
 | Todos | Notificaciones y perfil (cambio de contraseña) |
 

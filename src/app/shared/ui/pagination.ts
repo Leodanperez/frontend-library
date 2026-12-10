@@ -1,10 +1,11 @@
 import { Component, computed, input, model } from '@angular/core';
 import { Icon } from './icon';
+import { Tooltip } from './tooltip';
 
 /** Paginación con resumen "Mostrando X–Y de Z". La página actual es de doble vía con `[(page)]`. */
 @Component({
   selector: 'app-pagination',
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   template: `
     @if (total() > 0) {
       <nav
@@ -15,7 +16,7 @@ import { Icon } from './icon';
         @if (lastPage() > 1) {
           <ul class="flex items-center gap-1">
             <li>
-              <button
+              <button appTooltip="Página anterior" appTooltipPosition="top"
                 type="button"
                 class="btn btn-secondary btn-sm"
                 [disabled]="page() <= 1"
@@ -45,7 +46,7 @@ import { Icon } from './icon';
               </li>
             }
             <li>
-              <button
+              <button appTooltip="Página siguiente" appTooltipPosition="top"
                 type="button"
                 class="btn btn-secondary btn-sm"
                 [disabled]="page() >= lastPage()"

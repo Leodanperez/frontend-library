@@ -3,6 +3,7 @@ import { DialogTone } from './confirm-dialog';
 import { Icon } from '../icon';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { LucideMessageSquareText, LucideX } from '@lucide/angular';
+import { Tooltip } from '../tooltip';
 
 export interface ReasonDialogData {
   title: string;
@@ -18,7 +19,7 @@ export interface ReasonDialogData {
 export const REASON_MAX_LENGTH = 500;
 
 @Component({
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   selector: 'app-reason-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block w-[32rem] max-w-full' },
@@ -39,7 +40,7 @@ export const REASON_MAX_LENGTH = 500;
           <p class="mt-1 text-sm text-on-surface-variant">{{ data.message }}</p>
         }
       </div>
-      <button type="button" class="btn-icon -mt-1 -mr-2" aria-label="Cerrar" (click)="ref.close()">
+      <button appTooltip="Cerrar" appTooltipPosition="top" type="button" class="btn-icon -mt-1 -mr-2" aria-label="Cerrar" (click)="ref.close()">
         <app-icon [name]="closeIcon" [size]="18" />
       </button>
     </div>

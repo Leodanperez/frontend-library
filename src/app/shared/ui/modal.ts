@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Icon } from './icon';
+import { Tooltip } from './tooltip';
 
 let nextId = 0;
 
@@ -22,7 +23,7 @@ let nextId = 0;
  */
 @Component({
   selector: 'app-modal',
-  imports: [Icon],
+  imports: [Icon, Tooltip],
   template: `
     <dialog
       #dialog
@@ -41,7 +42,7 @@ let nextId = 0;
               <p class="mt-0.5 text-sm text-on-surface-variant">{{ subtitle() }}</p>
             }
           </div>
-          <button type="button" class="btn btn-ghost btn-icon -mr-2" aria-label="Cerrar" (click)="close()">
+          <button appTooltip="Cerrar" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon -mr-2" aria-label="Cerrar" (click)="close()">
             <app-icon name="x" />
           </button>
         </header>
