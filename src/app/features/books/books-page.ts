@@ -16,9 +16,11 @@ import { Icon } from '@shared/ui/icon';
 import { Modal } from '@shared/ui/modal';
 import { PageHeader } from '@shared/ui/page-header';
 import { Pagination } from '@shared/ui/pagination';
+import { PdfViewerDialog } from '@shared/ui/pdf-viewer-dialog';
 import { State } from '@shared/ui/state';
 import { ToastService } from '@shared/ui/toast';
 import { Tooltip } from '@shared/ui/tooltip';
+import { BookDigitalManager, PendingDigital } from './book-digital-manager';
 
 const ISBN = /^(?:97[89]\d{10}|\d{9}[\dX])$/;
 
@@ -50,7 +52,7 @@ const emptyModel = (): BookModel => ({
 
 @Component({
   selector: 'app-books-page',
-  imports: [RouterLink, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, Tooltip],
+  imports: [RouterLink, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, Tooltip, BookDigitalManager, PdfViewerDialog],
   template: `
     <app-page-header title="Libros" subtitle="Títulos del catálogo con su autor, editorial y categoría.">
       <button type="button" class="btn btn-primary" (click)="openForm(null)"><app-icon name="plus" /> Nuevo libro</button>
@@ -113,7 +115,12 @@ const emptyModel = (): BookModel => ({
                     <div class="flex items-center gap-3">
                       <app-book-cover [src]="b.coverUrl" [alt]="'Portada de ' + b.title" [width]="36" [height]="48" />
                       <div class="min-w-0">
-                        <p class="font-medium text-on-surface">{{ b.title }}</p>
+                        <p class="flex flex-wrap items-center gap-x-2 font-medium text-on-surface">
+                          {{ b.title }}
+                          @if (b.digital) {
+                            <app-badge tone="indigo">PDF</app-badge>
+                          }
+                        </p>
                         <p class="text-xs text-on-surface-variant">{{ b.isbn ? 'ISBN ' + b.isbn : 'Sin ISBN' }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
                       </div>
                     </div>
@@ -124,6 +131,9 @@ const emptyModel = (): BookModel => ({
                   <td><app-badge [tone]="b.active ? 'green' : 'slate'">{{ b.active ? 'Activo' : 'Inactivo' }}</app-badge></td>
                   <td>
                     <div class="flex justify-end gap-1">
+                      @if (b.digital) {
+                        <button [appTooltip]="'Leer el PDF de ' + b.title" appTooltipPosition="top" type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'Leer el PDF de ' + b.title" (click)="reading.set(b)"><app-icon name="eye" /></button>
+                      }
                       <a class="btn btn-ghost btn-icon" routerLink="/book-copies" [queryParams]="{ bookId: b.id }" [attr.aria-label]="'Ver ejemplares de ' + b.title">
                         <app-icon name="layers" />
                       </a>
@@ -221,11 +231,25 @@ const emptyModel = (): BookModel => ({
             </app-field>
           </div>
         </form>
+        <div class="mt-4">
+          <app-book-digital-manager [bookId]="editing()?.id ?? null" (selection)="pendingDigital.set($event)" (changed)="list.reload()" />
+        </div>
         <ng-container modal-footer>
           <button type="button" class="btn btn-secondary" (click)="formOpen.set(false)">Cancelar</button>
           <button type="submit" form="book-form" class="btn btn-primary" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar' }}</button>
         </ng-container>
       </app-modal>
+    }
+
+    @if (reading(); as r) {
+      <app-pdf-viewer-dialog
+        [bookId]="r.id"
+        [title]="r.title"
+        [subtitle]="r.authorName"
+        [fileName]="r.digitalFileName ?? 'libro.pdf'"
+        [allowDownload]="true"
+        (closed)="reading.set(null)"
+      />
     }
   `,
 })
@@ -265,6 +289,10 @@ export class BooksPage {
   protected readonly editing = signal<Book | null>(null);
   protected readonly saving = signal(false);
   protected readonly coAuthors = signal<Option[]>([]);
+  /** PDF elegido al crear un libro nuevo; se sube cuando el libro ya existe. */
+  protected readonly pendingDigital = signal<PendingDigital | null>(null);
+  /** Libro cuyo PDF se está leyendo. */
+  protected readonly reading = signal<Book | null>(null);
 
   private readonly model = signal<BookModel>(emptyModel());
   protected readonly bookForm = form(
@@ -317,6 +345,7 @@ export class BooksPage {
 
   protected async openForm(book: Book | null): Promise<void> {
     await this.loadOptions();
+    this.pendingDigital.set(null);
     this.editing.set(book);
     if (book) {
       const [main, ...others] = book.authors;
@@ -371,8 +400,12 @@ export class BooksPage {
     this.saving.set(true);
     try {
       const book = this.editing();
-      if (book) await this.api.put(`books/${book.id}`, body);
-      else await this.api.post('books', body);
+      if (book) {
+        await this.api.put(`books/${book.id}`, body);
+      } else {
+        const newId = await this.api.postForId('books', body);
+        await this.attachPendingPdf(newId);
+      }
       this.toast.success(book ? 'Libro actualizado correctamente' : 'Libro creado correctamente');
       this.formOpen.set(false);
       this.list.reload();
@@ -380,6 +413,24 @@ export class BooksPage {
       this.toast.error(errorMessage(err));
     } finally {
       this.saving.set(false);
+    }
+  }
+
+  /** Sube el PDF elegido al crear el libro. Si falla, el libro ya existe: se avisa y se puede reintentar al editarlo. */
+  private async attachPendingPdf(bookId: number | null): Promise<void> {
+    const pending = this.pendingDigital();
+    if (!pending) return;
+    if (bookId === null) {
+      this.toast.info('El libro se creó, pero no se pudo adjuntar el PDF. Súbelo editando el libro.');
+      return;
+    }
+    const body = new FormData();
+    body.append('file', pending.file);
+    body.append('allowDownload', String(pending.allowDownload));
+    try {
+      await this.api.upload(`books/${bookId}/digital`, body);
+    } catch (err) {
+      this.toast.error(`El libro se creó, pero el PDF no se pudo subir: ${errorMessage(err)}`);
     }
   }
 

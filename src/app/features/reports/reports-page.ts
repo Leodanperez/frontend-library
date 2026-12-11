@@ -11,10 +11,12 @@ import {
   Paginated,
   PeriodCount,
   TopBook,
+  TopDigital,
 } from '@core/models';
 import { dateInDays, errorMessage } from '@core/utils';
 import { LabelPipe, MoneyPipe } from '@shared/pipes';
 import { BarChart, HBars } from '@shared/ui/charts';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { Icon } from '@shared/ui/icon';
 import { PageHeader } from '@shared/ui/page-header';
 import { Pagination } from '@shared/ui/pagination';
@@ -23,7 +25,7 @@ import { ToastService } from '@shared/ui/toast';
 
 @Component({
   selector: 'app-reports-page',
-  imports: [DatePipe, PageHeader, Pagination, State, Icon, BarChart, HBars, LabelPipe, MoneyPipe],
+  imports: [DatePipe, PageHeader, Pagination, State, Icon, BarChart, HBars, LabelPipe, MoneyPipe, DateTimePicker],
   template: `
     <app-page-header title="Reportes" subtitle="Estadísticas del período y exportación a CSV (compatible con Excel)." />
 
@@ -31,11 +33,11 @@ import { ToastService } from '@shared/ui/toast';
       <div class="flex flex-wrap items-end gap-3">
         <div>
           <label class="label" for="rep-from">Desde</label>
-          <input id="rep-from" type="date" class="input" [value]="from()" [max]="to()" (change)="onFrom($event)" />
+          <app-date-time-picker id="rep-from" type="date" [value]="from()" [max]="to()" (valueChange)="onFrom($event)" />
         </div>
         <div>
           <label class="label" for="rep-to">Hasta</label>
-          <input id="rep-to" type="date" class="input" [value]="to()" [min]="from()" (change)="onTo($event)" />
+          <app-date-time-picker id="rep-to" type="date" [value]="to()" [min]="from()" (valueChange)="onTo($event)" />
         </div>
         <div class="w-40">
           <label class="label" for="rep-unit">Agrupar por</label>
@@ -76,6 +78,17 @@ import { ToastService } from '@shared/ui/toast';
           <app-state kind="error" [message]="msg(top.error())" />
         } @else {
           <app-hbars class="mt-4" [items]="topItems()" barClass="bg-emerald-600" />
+        }
+      </section>
+
+      <section class="card p-5" aria-labelledby="rep-digital">
+        <h2 id="rep-digital" class="text-base font-semibold text-on-surface">Libros digitales más leídos</h2>
+        @if (topDigital.isLoading()) {
+          <app-state kind="loading" />
+        } @else if (topDigital.error()) {
+          <app-state kind="error" [message]="msg(topDigital.error())" />
+        } @else {
+          <app-hbars class="mt-4" [items]="topDigitalItems()" barClass="bg-sky-600" />
         }
       </section>
 
@@ -196,6 +209,12 @@ export class ReportsPage {
   protected readonly top = httpResource<TopBook[]>(() =>
     this.validRange() ? { url: this.api.url('reports/top-books'), params: { ...this.range(), limit: 10 } } : undefined,
   );
+  protected readonly topDigital = httpResource<TopDigital[]>(() =>
+    this.validRange() ? { url: this.api.url('reports/top-digital'), params: { ...this.range(), limit: 10 } } : undefined,
+  );
+  protected readonly topDigitalItems = computed(() =>
+    (this.topDigital.value() ?? []).map((t) => ({ label: t.title, value: t.reads })),
+  );
   protected readonly fines = httpResource<FineTotals[]>(() =>
     this.validRange() ? { url: this.api.url('reports/fines'), params: this.range() } : undefined,
   );
@@ -224,12 +243,12 @@ export class ReportsPage {
     return this.unit() === 'month' ? `${m}/${y}` : `${d}/${m}`;
   }
 
-  protected onFrom(event: Event): void {
-    this.from.set((event.target as HTMLInputElement).value);
+  protected onFrom(value: string): void {
+    this.from.set(value);
   }
 
-  protected onTo(event: Event): void {
-    this.to.set((event.target as HTMLInputElement).value);
+  protected onTo(value: string): void {
+    this.to.set(value);
   }
 
   protected onUnit(event: Event): void {

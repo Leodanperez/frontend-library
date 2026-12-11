@@ -17,6 +17,7 @@ import { debounced, emptyToNull, errorMessage, toId } from '@core/utils';
 import { LabelPipe } from '@shared/pipes';
 import { Badge } from '@shared/ui/badge';
 import { ConfirmService } from '@shared/ui/confirm';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { Field, errorOf } from '@shared/ui/field';
 import { Icon } from '@shared/ui/icon';
 import { Modal } from '@shared/ui/modal';
@@ -64,7 +65,7 @@ const emptyModel = (): UserModel => ({
 
 @Component({
   selector: 'app-users-page',
-  imports: [FormRoot, FormField, Field, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, Tooltip],
+  imports: [FormRoot, FormField, Field, DateTimePicker, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, Tooltip],
   template: `
     <app-page-header title="Usuarios" subtitle="Estudiantes, docentes, personal administrativo y equipo de biblioteca.">
       @if (auth.isAdmin()) {
@@ -196,7 +197,7 @@ const emptyModel = (): UserModel => ({
               <input id="u-phone" type="tel" class="input" [formField]="userForm.phone" [attr.aria-invalid]="errorOf(userForm.phone) ? 'true' : null" [attr.aria-describedby]="errorOf(userForm.phone) ? 'u-phone-error' : null" />
             </app-field>
             <app-field label="Fecha de nacimiento" for="u-birth" [error]="errorOf(userForm.birthDate)">
-              <input id="u-birth" type="date" class="input" [formField]="userForm.birthDate" [attr.aria-invalid]="errorOf(userForm.birthDate) ? 'true' : null" [attr.aria-describedby]="errorOf(userForm.birthDate) ? 'u-birth-error' : null" />
+              <app-date-time-picker id="u-birth" type="date" [formField]="userForm.birthDate" [errorId]="errorOf(userForm.birthDate) ? 'u-birth-error' : ''" />
             </app-field>
             <div class="sm:col-span-2">
               <app-field label="Dirección" for="u-address" [error]="errorOf(userForm.address)">

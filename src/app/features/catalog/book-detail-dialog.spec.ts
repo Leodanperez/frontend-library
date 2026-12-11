@@ -23,6 +23,8 @@ const book = (copies: CopyInfo[], overrides: Partial<BookDetail> = {}): BookDeta
     category: 'Ingeniería',
     availableCopies: free,
     available: free > 0,
+    digital: false,
+    allowDownload: false,
     requestedByMe: false,
     myReservationStatus: null,
     copies,

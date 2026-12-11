@@ -148,6 +148,11 @@ export interface Book {
   categoryId: number;
   categoryName: string;
   active: boolean;
+  /** Tiene edición digital (PDF). */
+  digital: boolean;
+  allowDownload: boolean;
+  digitalFileName: string | null;
+  digitalSizeBytes: number | null;
 }
 
 export type CopyStatus = 'AVAILABLE' | 'LOANED' | 'RESERVED' | 'LOST' | 'DAMAGED';
@@ -194,6 +199,7 @@ export interface CatalogBook {
   authorFullName: string;
   category: string;
   available: boolean;
+  digital: boolean;
 }
 
 export interface CopyInfo {
@@ -211,6 +217,10 @@ export interface CopyInfo {
 export interface BookDetail extends Omit<CatalogBook, 'available'> {
   availableCopies: number;
   available: boolean;
+  /** Se puede leer en línea. */
+  digital: boolean;
+  /** Además de leerlo, se permite descargar el PDF. */
+  allowDownload: boolean;
   /** El usuario que consulta ya tiene este libro solicitado o en préstamo. */
   requestedByMe: boolean;
   /** Reserva activa del usuario sobre este libro. */
@@ -423,6 +433,8 @@ export interface Dashboard {
   readyReservations: number;
   pendingFinesCount: number;
   pendingFinesAmount: number;
+  digitalBooks: number;
+  digitalReadsLast30Days: number;
 }
 
 export interface PeriodCount {
@@ -464,4 +476,22 @@ export interface FineTotals {
   status: FineStatus;
   count: number;
   amount: number;
+}
+
+/** Estado de la edición digital de un libro (solo personal de biblioteca). */
+export interface DigitalInfo {
+  present: boolean;
+  fileName: string | null;
+  sizeBytes: number | null;
+  allowDownload: boolean;
+  uploadedAt: string | null;
+  reads: number;
+  downloads: number;
+}
+
+export interface TopDigital {
+  bookId: number;
+  title: string;
+  reads: number;
+  downloads: number;
 }

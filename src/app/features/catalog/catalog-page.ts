@@ -50,6 +50,15 @@ import { BookDetailDialog } from './book-detail-dialog';
           />
         </div>
       </div>
+      <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm text-on-surface">
+        <input
+          type="checkbox"
+          class="size-4 rounded border-outline accent-primary-container"
+          [checked]="digitalOnly()"
+          (change)="onDigitalOnly($event)"
+        />
+        Solo libros digitales (se leen en línea)
+      </label>
     </section>
 
     @if (list.isLoading()) {
@@ -97,8 +106,11 @@ import { BookDetailDialog } from './book-detail-dialog';
                 <h2 class="line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-on-surface">{{ b.title }}</h2>
                 <p class="mt-0.5 line-clamp-1 text-sm text-on-surface-variant">{{ b.authorFullName }}</p>
                 <p class="mt-1 line-clamp-1 text-xs text-on-surface-variant">{{ b.category }}@if (b.publicationYear) { · {{ b.publicationYear }} }</p>
-                <div class="mt-2">
+                <div class="mt-2 flex flex-wrap gap-1.5">
                   <app-badge [tone]="b.available ? 'green' : 'amber'">{{ b.available ? 'Disponible' : 'No disponible' }}</app-badge>
+                  @if (b.digital) {
+                    <app-badge tone="indigo">Digital</app-badge>
+                  }
                 </div>
                 <div class="mt-auto pt-3">
                   <button type="button" class="btn btn-secondary btn-sm w-full" [attr.aria-label]="'Ver detalle de ' + b.title" (click)="open(b.id)">
@@ -132,6 +144,7 @@ export class CatalogPage {
   protected readonly skeletons = Array.from({ length: 8 });
   protected readonly search = signal('');
   protected readonly language = signal('');
+  protected readonly digitalOnly = signal(false);
   protected readonly page = signal(1);
   private readonly debouncedSearch = debounced(this.search);
   private readonly debouncedLanguage = debounced(this.language);
@@ -141,7 +154,13 @@ export class CatalogPage {
 
   protected readonly list = httpResource<Paginated<CatalogBook>>(() => ({
     url: this.api.url('catalog'),
-    params: cleanParams({ q: this.debouncedSearch(), language: this.debouncedLanguage(), page: this.page(), perPage: this.perPage }),
+    params: cleanParams({
+      q: this.debouncedSearch(),
+      language: this.debouncedLanguage(),
+      digital: this.digitalOnly() ? true : null,
+      page: this.page(),
+      perPage: this.perPage,
+    }),
   }));
   protected readonly data = computed(() => this.list.value());
   protected readonly rows = computed(() => this.data()?.data ?? []);
@@ -158,6 +177,11 @@ export class CatalogPage {
 
   protected onLanguage(event: Event): void {
     this.language.set((event.target as HTMLInputElement).value);
+    this.page.set(1);
+  }
+
+  protected onDigitalOnly(event: Event): void {
+    this.digitalOnly.set((event.target as HTMLInputElement).checked);
     this.page.set(1);
   }
 

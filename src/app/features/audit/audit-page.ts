@@ -5,6 +5,7 @@ import { ApiService, cleanParams } from '@core/api';
 import { AuditLog, Paginated } from '@core/models';
 import { errorMessage } from '@core/utils';
 import { Badge, Tone } from '@shared/ui/badge';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { PageHeader } from '@shared/ui/page-header';
 import { Pagination } from '@shared/ui/pagination';
 import { State } from '@shared/ui/state';
@@ -33,7 +34,7 @@ const METHOD_TONES: Record<string, Tone> = { POST: 'green', PUT: 'blue', PATCH: 
 
 @Component({
   selector: 'app-audit-page',
-  imports: [DatePipe, PageHeader, Pagination, Badge, State],
+  imports: [DatePipe, PageHeader, Pagination, Badge, State, DateTimePicker],
   template: `
     <app-page-header title="Auditoría" subtitle="Bitácora de todas las operaciones que modifican datos: quién, qué, cuándo y desde dónde. No incluye contraseñas ni datos enviados." />
 
@@ -60,11 +61,11 @@ const METHOD_TONES: Record<string, Tone> = { POST: 'green', PUT: 'blue', PATCH: 
         </div>
         <div>
           <label class="label" for="audit-from">Desde</label>
-          <input id="audit-from" type="datetime-local" class="input" (change)="onFrom($event)" />
+          <app-date-time-picker id="audit-from" type="datetime-local" (valueChange)="onFrom($event)" />
         </div>
         <div>
           <label class="label" for="audit-to">Hasta</label>
-          <input id="audit-to" type="datetime-local" class="input" (change)="onTo($event)" />
+          <app-date-time-picker id="audit-to" type="datetime-local" (valueChange)="onTo($event)" />
         </div>
       </div>
 
@@ -164,13 +165,13 @@ export class AuditPage {
     this.page.set(1);
   }
 
-  protected onFrom(event: Event): void {
-    this.from.set(this.toInstant((event.target as HTMLInputElement).value));
+  protected onFrom(value: string): void {
+    this.from.set(this.toInstant(value));
     this.page.set(1);
   }
 
-  protected onTo(event: Event): void {
-    this.to.set(this.toInstant((event.target as HTMLInputElement).value));
+  protected onTo(value: string): void {
+    this.to.set(this.toInstant(value));
     this.page.set(1);
   }
 

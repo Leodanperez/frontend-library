@@ -18,6 +18,7 @@ import { LabelPipe } from '@shared/pipes';
 import { Badge, statusTone } from '@shared/ui/badge';
 import { BookCover } from '@shared/ui/book-cover';
 import { Combobox } from '@shared/ui/combobox';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { ConfirmService } from '@shared/ui/confirm';
 import { Field, errorOf } from '@shared/ui/field';
 import { Icon } from '@shared/ui/icon';
@@ -45,7 +46,7 @@ const ACTION_TITLES: Record<ActionKind, string> = {
 
 @Component({
   selector: 'app-staff-loans-page',
-  imports: [DatePipe, FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, LabelPipe, Tooltip],
+  imports: [DatePipe, FormRoot, FormField, Field, Combobox, DateTimePicker, Modal, PageHeader, Pagination, Badge, BookCover, Icon, State, LabelPipe, Tooltip],
   template: `
     <app-page-header title="Préstamos" subtitle="Aprueba solicitudes, registra devoluciones y consulta el historial.">
       <button type="button" class="btn btn-primary" (click)="openNewLoan()"><app-icon name="plus" /> Nuevo préstamo</button>
@@ -298,7 +299,7 @@ const ACTION_TITLES: Record<ActionKind, string> = {
             </app-field>
           </div>
           <app-field label="Fecha de vencimiento" for="nl-due" [required]="true" [error]="errorOf(newLoanForm.dueDate)">
-            <input id="nl-due" type="date" class="input" [formField]="newLoanForm.dueDate" [attr.aria-invalid]="errorOf(newLoanForm.dueDate) ? 'true' : null" [attr.aria-describedby]="errorOf(newLoanForm.dueDate) ? 'nl-due-error' : null" />
+            <app-date-time-picker id="nl-due" type="date" [formField]="newLoanForm.dueDate" [errorId]="errorOf(newLoanForm.dueDate) ? 'nl-due-error' : ''" />
           </app-field>
           <div class="sm:col-span-2">
             <app-field label="Observaciones" for="nl-obs">

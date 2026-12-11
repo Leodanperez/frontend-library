@@ -180,6 +180,7 @@ export class DashboardPage {
     return [
       { label: 'Usuarios activos', value: String(d.activeUsers), icon: 'users', tone: 'bg-primary-fixed text-primary-ink', link: '/users' },
       { label: 'Libros en catálogo', value: String(d.activeBooks), icon: 'book', tone: 'bg-sky-100 text-sky-800', link: '/books', hint: `${d.totalCopies} ejemplares` },
+      { label: 'Libros digitales', value: String(d.digitalBooks), icon: 'book', tone: 'bg-sky-100 text-sky-800', link: '/books', hint: `${d.digitalReadsLast30Days} lecturas en 30 días` },
       { label: 'Préstamos activos', value: String(d.activeLoans), icon: 'swap', tone: 'bg-emerald-100 text-emerald-800', link: '/loans', hint: `${d.loansLast30Days} en los últimos 30 días` },
       { label: 'Préstamos vencidos', value: String(d.overdueLoans), icon: 'clock', tone: d.overdueLoans > 0 ? 'bg-error-container text-status-danger' : 'bg-surface-container-high text-on-surface-variant' },
       { label: 'Solicitudes por aprobar', value: String(d.pendingRequests), icon: 'bell', tone: d.pendingRequests > 0 ? 'bg-amber-100 text-amber-900' : 'bg-surface-container-high text-on-surface-variant', link: '/loans' },

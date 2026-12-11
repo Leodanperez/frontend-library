@@ -19,6 +19,7 @@ import { debounced, errorMessage, toId } from '@core/utils';
 import { LabelPipe, MoneyPipe } from '@shared/pipes';
 import { Badge, statusTone } from '@shared/ui/badge';
 import { Combobox } from '@shared/ui/combobox';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { ConfirmService } from '@shared/ui/confirm';
 import { Field, errorOf } from '@shared/ui/field';
 import { Icon } from '@shared/ui/icon';
@@ -51,7 +52,7 @@ const emptyModel = (): CopyModel => ({
 
 @Component({
   selector: 'app-copies-page',
-  imports: [FormRoot, FormField, Field, Combobox, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, MoneyPipe, Tooltip],
+  imports: [FormRoot, FormField, Field, Combobox, DateTimePicker, Modal, PageHeader, Pagination, Badge, Icon, State, LabelPipe, MoneyPipe, Tooltip],
   template: `
     <app-page-header title="Ejemplares" subtitle="Copias físicas de cada libro, con su código, estado y ubicación.">
       <button type="button" class="btn btn-primary" (click)="openForm(null)"><app-icon name="plus" /> Nuevo ejemplar</button>
@@ -197,7 +198,7 @@ const emptyModel = (): CopyModel => ({
           </app-field>
 
           <app-field label="Fecha de adquisición" for="c-date" [error]="errorOf(copyForm.acquisitionDate)">
-            <input id="c-date" type="date" class="input" [formField]="copyForm.acquisitionDate" [attr.aria-invalid]="errorOf(copyForm.acquisitionDate) ? 'true' : null" [attr.aria-describedby]="errorOf(copyForm.acquisitionDate) ? 'c-date-error' : null" />
+            <app-date-time-picker id="c-date" type="date" [formField]="copyForm.acquisitionDate" [errorId]="errorOf(copyForm.acquisitionDate) ? 'c-date-error' : ''" />
           </app-field>
 
           <app-field label="Precio (S/)" for="c-price" hint="Se usa para calcular la multa por pérdida." [error]="errorOf(copyForm.price)">

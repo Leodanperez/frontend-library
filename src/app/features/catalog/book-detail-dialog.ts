@@ -3,21 +3,23 @@ import { Component, computed, effect, inject, input, output, signal } from '@ang
 import { FormField, FormRoot, form, required, validate } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '@core/api';
-import { BookDetail, COPY_STATUS_LABELS, LoanPolicy } from '@core/models';
+import { BookDetail, COPY_CONDITION_LABELS, COPY_STATUS_LABELS, CopyCondition, LoanPolicy } from '@core/models';
 import { dateInDays, emptyToNull, endOfDay, errorMessage } from '@core/utils';
 import { LabelPipe, MoneyPipe } from '@shared/pipes';
-import { Badge, statusTone } from '@shared/ui/badge';
+import { Badge, Tone, statusTone } from '@shared/ui/badge';
 import { BookCover } from '@shared/ui/book-cover';
+import { DateTimePicker } from '@shared/ui/date-time-picker';
 import { Field, errorOf } from '@shared/ui/field';
 import { Icon } from '@shared/ui/icon';
 import { Modal } from '@shared/ui/modal';
+import { PdfViewerDialog } from '@shared/ui/pdf-viewer-dialog';
 import { State } from '@shared/ui/state';
 import { ToastService } from '@shared/ui/toast';
 
 /** Detalle de un libro del catálogo con la acción de pedirlo en préstamo o reservarlo. */
 @Component({
   selector: 'app-book-detail-dialog',
-  imports: [RouterLink, FormRoot, FormField, Field, Modal, BookCover, Badge, Icon, State, LabelPipe, MoneyPipe],
+  imports: [RouterLink, FormRoot, FormField, Field, Modal, BookCover, Badge, Icon, State, LabelPipe, MoneyPipe, DateTimePicker, PdfViewerDialog],
   template: `
      <app-modal [title]="detail.value()?.title ?? 'Detalle del libro'" size="xl" (closed)="closed.emit()">
       @if (detail.isLoading()) {
@@ -55,6 +57,24 @@ import { ToastService } from '@shared/ui/toast';
           </div>
         </div>
 
+        <!-- Versión digital: lectura en línea, sin préstamo -->
+        @if (b.digital) {
+          <section class="mt-5 rounded-xl border border-outline-variant bg-primary-fixed p-4 sm:mt-6 sm:p-5" aria-labelledby="book-digital">
+            <h3 id="book-digital" class="flex items-center gap-2 text-base font-semibold text-on-surface">
+              <app-icon name="eye" class="size-5 shrink-0" /> Versión digital disponible
+            </h3>
+            <p class="mt-1 text-pretty text-sm text-on-surface-variant">
+              Léelo ahora en línea, sin pedirlo en préstamo.
+              {{ b.allowDownload ? 'También puedes descargarlo.' : 'Es de solo lectura en pantalla.' }}
+            </p>
+            <button type="button" class="btn btn-primary mt-3 w-full sm:w-auto" (click)="reading.set(true)">
+              <app-icon name="eye" /> Leer en línea
+            </button>
+          </section>
+        }
+
+        <!-- Un libro solo digital (sin ejemplares) no tiene préstamo ni reserva -->
+        @if (b.copies.length > 0 || !b.digital) {
         <!-- Acción principal -->
         <section class="mt-5 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:mt-6 sm:p-5" aria-labelledby="book-action">
           @if (serverError()) {
@@ -91,12 +111,18 @@ import { ToastService } from '@shared/ui/toast';
               <app-field label="Ejemplar" for="rq-copy" [required]="true" [error]="errorOf(requestForm.copyId)">
                 <select id="rq-copy" class="input" [formField]="requestForm.copyId" [attr.aria-invalid]="errorOf(requestForm.copyId) ? 'true' : null" [attr.aria-describedby]="errorOf(requestForm.copyId) ? 'rq-copy-error' : null">
                   @for (c of availableCopies(); track c.id) {
-                    <option [value]="c.id">{{ c.code }}{{ c.location ? ' · ' + c.location : '' }}{{ c.reservedForMe ? ' · apartado para ti' : '' }}</option>
+                    <option [value]="c.id">{{ c.code }} · {{ c.condition | label: conditionLabels }}{{ c.location ? ' · ' + c.location : '' }}{{ c.reservedForMe ? ' · apartado para ti' : '' }}</option>
                   }
                 </select>
+                @if (selectedCopy(); as sc) {
+                  <p class="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
+                    Condición del ejemplar:
+                    <app-badge [tone]="conditionTone(sc.condition)">{{ sc.condition | label: conditionLabels }}</app-badge>
+                  </p>
+                }
               </app-field>
               <app-field label="Devolver hasta" for="rq-due" [required]="true" [error]="errorOf(requestForm.dueDate)">
-                <input id="rq-due" type="date" class="input" [min]="minDate" [max]="maxDate()" [formField]="requestForm.dueDate" [attr.aria-invalid]="errorOf(requestForm.dueDate) ? 'true' : null" [attr.aria-describedby]="errorOf(requestForm.dueDate) ? 'rq-due-error' : null" />
+                <app-date-time-picker id="rq-due" type="date" [formField]="requestForm.dueDate" [errorId]="errorOf(requestForm.dueDate) ? 'rq-due-error' : ''" />
               </app-field>
               <div class="sm:col-span-2">
                 <app-field label="Comentarios (opcional)" for="rq-obs">
@@ -153,7 +179,7 @@ import { ToastService } from '@shared/ui/toast';
                 <li class="flex items-center justify-between gap-3 px-3 py-2.5">
                   <div class="min-w-0">
                     <p class="font-mono text-xs text-on-surface">{{ c.code }}</p>
-                    <p class="truncate text-xs text-on-surface-variant">{{ c.location ?? 'Sin ubicación' }}</p>
+                    <p class="truncate text-xs text-on-surface-variant">{{ c.location ?? 'Sin ubicación' }} · Condición: {{ c.condition | label: conditionLabels }}</p>
                   </div>
                   <app-badge class="shrink-0" [tone]="s.tone">{{ s.label ?? (c.status | label: statusLabels) }}</app-badge>
                 </li>
@@ -164,7 +190,7 @@ import { ToastService } from '@shared/ui/toast';
               <table class="data-table">
                 <caption class="sr-only">Ejemplares del libro</caption>
                 <thead>
-                  <tr><th scope="col">Código</th><th scope="col">Estado</th><th scope="col">Ubicación</th></tr>
+                  <tr><th scope="col">Código</th><th scope="col">Estado</th><th scope="col">Condición</th><th scope="col">Ubicación</th></tr>
                 </thead>
                 <tbody>
                   @for (c of b.copies; track c.id) {
@@ -172,6 +198,7 @@ import { ToastService } from '@shared/ui/toast';
                     <tr>
                       <td class="font-mono text-xs">{{ c.code }}</td>
                       <td><app-badge [tone]="s.tone">{{ s.label ?? (c.status | label: statusLabels) }}</app-badge></td>
+                      <td><app-badge [tone]="conditionTone(c.condition)">{{ c.condition | label: conditionLabels }}</app-badge></td>
                       <td>{{ c.location ?? '—' }}</td>
                     </tr>
                   }
@@ -180,11 +207,23 @@ import { ToastService } from '@shared/ui/toast';
             </div>
           }
         </section>
+        }
       }
       <ng-container modal-footer>
         <button type="button" class="btn btn-secondary w-full sm:w-auto" (click)="closed.emit()">Cerrar</button>
       </ng-container>
     </app-modal>
+
+    @if (reading() && detail.value(); as b) {
+      <app-pdf-viewer-dialog
+        [bookId]="b.id"
+        [title]="b.title"
+        [subtitle]="b.authorFullName"
+        [fileName]="b.title + '.pdf'"
+        [allowDownload]="b.allowDownload"
+        (closed)="reading.set(false)"
+      />
+    }
   `,
 })
 export class BookDetailDialog {
@@ -198,6 +237,10 @@ export class BookDetailDialog {
 
   protected readonly errorOf = errorOf;
   protected readonly statusLabels = COPY_STATUS_LABELS;
+  protected readonly conditionLabels = COPY_CONDITION_LABELS;
+  protected conditionTone(condition: CopyCondition): Tone {
+    return { NEW: 'blue', GOOD: 'green', FAIR: 'amber', DAMAGED: 'red' }[condition] as Tone;
+  }
   protected readonly minDate = dateInDays(1);
 
   protected readonly detail = httpResource<BookDetail>(() => ({ url: this.api.url(`catalog/${this.bookId()}`) }));
@@ -217,9 +260,12 @@ export class BookDetailDialog {
       .sort((a, b) => Number(b.reservedForMe) - Number(a.reservedForMe)),
   );
   protected readonly saving = signal(false);
+  /** El visor de PDF está abierto. */
+  protected readonly reading = signal(false);
   protected readonly serverError = signal<string | null>(null);
 
   private readonly model = signal({ copyId: '', dueDate: '', observations: '' });
+  protected readonly selectedCopy = computed(() => this.availableCopies().find((c) => String(c.id) === this.model().copyId));
   protected readonly requestForm = form(
     this.model,
     (p) => {

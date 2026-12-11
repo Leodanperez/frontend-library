@@ -47,6 +47,24 @@ export class ApiService {
     return firstValueFrom(this.http.delete<T>(this.url(path)));
   }
 
+  /** Lee un archivo binario (por ejemplo un PDF) para mostrarlo, sin guardarlo en disco. */
+  blob(path: string): Promise<Blob> {
+    return firstValueFrom(this.http.get(this.url(path), { responseType: 'blob' }));
+  }
+
+  /** Sube archivos como multipart/form-data (el navegador fija el Content-Type con su separador). */
+  upload<T>(path: string, body: FormData): Promise<T> {
+    return firstValueFrom(this.http.post<T>(this.url(path), body));
+  }
+
+  /** Crea un recurso y devuelve su id, leído del encabezado Location (.../books/12); 
+ull si no viene. */
+  async postForId(path: string, body: unknown): Promise<number | null> {
+    const response = await firstValueFrom(this.http.post(this.url(path), body ?? {}, { observe: 'response' }));
+    const id = Number(response.headers.get('Location')?.split('/').pop());
+    return Number.isInteger(id) && id > 0 ? id : null;
+  }
+
   /** Descarga un archivo (por ejemplo CSV) y dispara el guardado en el navegador. */
   async download(path: string, params: Params, filename: string): Promise<void> {
     const httpParams = new HttpParams({ fromObject: cleanParams(params) as Record<string, string> });

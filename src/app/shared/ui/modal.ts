@@ -27,14 +27,14 @@ let nextId = 0;
   template: `
     <dialog
       #dialog
-      class="w-full animate-scale-in rounded-2xl bg-surface-container p-0 text-on-surface shadow-xl"
+      class="max-h-[90dvh] w-full animate-scale-in overflow-hidden rounded-2xl bg-surface-container p-0 text-on-surface shadow-xl"
       [class]="widthClass()"
       [attr.aria-labelledby]="titleId"
       (cancel)="onCancel($event)"
       (close)="closed.emit()"
       (click)="onBackdropClick($event)"
     >
-      <div class="flex max-h-[90dvh] flex-col">
+      <div class="flex max-h-[90dvh] min-h-0 flex-col">
         <header class="flex items-start justify-between gap-4 border-b border-outline-variant px-6 py-4">
           <div>
             <h2 [id]="titleId" class="text-lg font-semibold text-on-surface">{{ title() }}</h2>
@@ -46,7 +46,7 @@ let nextId = 0;
             <app-icon name="x" />
           </button>
         </header>
-        <div class="overflow-y-auto px-6 py-5">
+        <div class="min-h-0 flex-1 overflow-y-auto px-6 py-5">
           <ng-content />
         </div>
         <footer
